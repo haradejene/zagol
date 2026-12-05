@@ -1,0 +1,18 @@
+{
+  "version": "93f703aa8ac220a7",
+  "languages": [
+    "en",
+    "am",
+    "om",
+    "ti"
+  ],
+  "files": [
+    "helplines.json",
+    "kb.json",
+    "lexicon.json",
+    "templates.am.json",
+    "templates.en.json",
+    "templates.om.json",
+    "templates.ti.json"
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "README",
+    "title": "README.md",
+    "language": "en",
+    "source": null,
+    "lastUpdated": null,
+    "audience": null,
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Knowledge base (AI_SPEC section 15)\n\nEach `*.md` file (except this README) is one KB document with YAML front matter:\n`id, title, language, source, last_updated, audience, verified_by, needs_native_review`.\n\n- Initial English drafts, written 2026-12-04. **Not reviewed.** `verified_by: null` until a partner\n  organisation (and the legal lead for legal points) signs off.\n- Anything marked `TODO: verify` (contacts, legal points, platform menu paths) must be checked before\n  launch. Do not add phone numbers, laws or platform steps that are not verified.\n- Ingest with `make kb` (`python -m scripts.ingest_kb`); the assistant cites the `id`."
+  },
+  {
+    "id": "digital-hygiene",
+    "title": "Digital hygiene: protecting your phone and accounts",
+    "language": "en",
+    "source": "Zagol safety team draft (TODO: verify with partner organisation)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Digital hygiene\n\nSmall steps make your accounts harder to break into.\n\n- Use a different strong password for each important account (email, Telegram, Facebook). A password\n  manager can help.\n- Turn on two-step verification wherever you can.\n- Set a screen lock (PIN or password) on your phone. Do not share it.\n- Do not install apps from links sent by people you do not trust.\n- Check your phone's list of installed apps and remove ones you do not recognise.\n- If someone had access to your phone, they may have installed tracking apps or logged in to your\n  accounts. Changing passwords from a safe device and logging out other sessions helps.\n\nSafe order\nIf you think someone is watching your phone, sudden changes may alert them. Plan first: save evidence,\ntell a trusted person, then change passwords and remove access. Zagol's stalking check-up lists steps\nin a safe order. Zagol does not scan your device."
+  },
+  {
+    "id": "et-helplines",
+    "title": "Helplines and emergency contacts in Ethiopia",
+    "language": "en",
+    "source": "Hackathon brief contact list (TODO: verify with partner organisation)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Helplines and emergency contacts\n\nIf you are in immediate danger, call the police on 991. If you can, also tell a trusted person where\nyou are.\n\n- 991: Police (emergency). TODO: verify coverage and hours.\n- 7711: Gender-based violence (GBV) helpline. TODO: verify hours, languages and whether calls are free.\n- Ethiopian Women Lawyers Association (EWLA): +251 11 550 8394, for legal advice and support.\n  TODO: verify current number, hours and services.\n\nYou do not have to handle this alone. A trusted friend, family member, or someone from your Trusted\nCircle can help you make calls, keep evidence, or go with you to report.\n\nZagol never contacts the police, a platform or any organisation for you unless you choose to."
+  },
+  {
+    "id": "evidence-capture",
+    "title": "How to capture and keep evidence safely",
+    "language": "en",
+    "source": "Zagol safety team draft (TODO: verify with partner organisation)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Capturing evidence\n\nEvidence helps if you decide to report to a platform, an advocate or the police. Collect it before you\nblock or delete anything, because blocking or deleting can hide messages.\n\nWhat to keep:\n- Screenshots that show the message, the sender's name or handle, and the date and time.\n- The link (URL) to the post, profile or group where it appeared.\n- The sender's profile page, username and any phone number shown.\n- Any payment demands, deadlines or threats, exactly as written.\n\nHow to keep it safe:\n- Save evidence in the Zagol vault. Items are encrypted on your device; the server only stores\n  ciphertext and a tamper-evident receipt.\n- Forward messages to the Zagol Telegram bot if that is easier. Telegram is not end-to-end encrypted\n  for bots, so only forward what you are comfortable sending.\n- Do not edit or crop screenshots before saving the original.\n\nYou do not need to read abusive messages again to keep them. Zagol can summarise them neutrally for\nyou. Collecting evidence is your choice; nothing is sent to anyone unless you decide to share it."
+  },
+  {
+    "id": "legal-options-et",
+    "title": "Legal options in Ethiopia (high level)",
+    "language": "en",
+    "source": "Zagol safety team draft. TODO: verify every legal point with the legal lead before launch.",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Legal options (high level)\n\nThis is general information, not legal advice. A lawyer, for example from EWLA (+251 11 550 8394,\nTODO: verify), can tell you what applies to your situation.\n\n- Threats, blackmail and sharing private images without consent may be crimes under Ethiopian law.\n  TODO: verify which laws apply (for example the Computer Crime Proclamation and the Criminal Code)\n  and how they apply to online abuse.\n- You can report to the police (991). Bring your evidence: screenshots, links, account names and\n  dates. TODO: verify the process for reporting online abuse.\n- You do not have to report to get help. Advocates and helplines (7711) can support you whatever you\n  decide.\n\nZagol does not decide whether a crime happened and never reports to the police for you without your\naction. Penalties and outcomes depend on the case and on the courts. TODO: verify with the legal lead."
+  },
+  {
+    "id": "platform-reporting",
+    "title": "Reporting abuse on social media platforms",
+    "language": "en",
+    "source": "Zagol safety team draft (TODO: verify every platform menu path; they change often)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Reporting on platforms\n\nBefore reporting, keep evidence: screenshots, links and the account name. Reporting or blocking can\nmake the content harder to find later.\n\nGeneral steps (most platforms)\n- Open the post, comment, message or profile.\n- Use the menu (often three dots) and choose Report. TODO: verify current wording per platform.\n- Choose the closest category, for example harassment, threats, or sharing private images.\n\nPlatform notes (all TODO: verify)\n- Facebook and Instagram: report the post, comment, message or profile from its menu. There are\n  separate options for non-consensual intimate images.\n- TikTok: report a video, comment or account from the share or menu option.\n- Telegram: report a message, channel or group from its menu. Telegram moderates public content;\n  private chats may not be reviewed.\n- YouTube: report a video, comment or channel from the menu under the video.\n- X (Twitter): report a post or account from its menu.\n\nZagol's Code Red feature prepares platform-specific report text for you. Nothing is sent\nautomatically; you decide where and when to report."
+  },
+  {
+    "id": "platform-safety-settings",
+    "title": "Privacy and safety settings on your accounts",
+    "language": "en",
+    "source": "Zagol safety team draft (TODO: verify every platform setting name)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Safety settings\n\nSettings change names often. Look for \"Privacy\", \"Security\" or \"Settings and privacy\" in each app.\nTODO: verify current setting names per platform.\n\nUseful settings\n- Make your profile private or limit who can see your posts and friends list.\n- Limit who can message you, comment on your posts, or add you to groups.\n- Hide your phone number and last-seen status (on Telegram: Privacy and Security settings).\n- Turn off location tags on photos and posts.\n- Review which apps and devices are logged in to your account and remove ones you do not recognise.\n- Turn on two-step verification (a code or password in addition to your password).\n\nBlocking and restricting\n- Blocking stops most contact, but keep evidence first.\n- Some platforms let you restrict or mute someone so they do not know you have limited them.\n\nIf someone seems to know where you are or what you do, Zagol's stalking check-up suggests actions in a\nsafe order."
+  },
+  {
+    "id": "sextortion-response",
+    "title": "If someone threatens to share your intimate images (sextortion)",
+    "language": "en",
+    "source": "Zagol safety team draft based on widely published guidance (TODO: verify with partner organisation)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# Responding to sextortion\n\nThis is not your fault. The person threatening you is responsible for this crime.\n\nDo not pay and do not send more images. Paying rarely ends the threats; it often leads to more demands.\nDo not negotiate with the person threatening you.\n\nSteps that help:\n1. Stop replying. You do not have to answer the threats.\n2. Keep evidence before you block: screenshots of the threats, the account name, links, payment\n   details they asked for (telebirr, CBE Birr or bank numbers) and any deadline.\n3. Report the account on the platform where it happened.\n4. If the images were taken when you were under 18, use Take It Down. If you are an adult, StopNCII\n   can help stop the images being shared on participating platforms.\n5. Tell someone you trust. You can send an alert to your Trusted Circle.\n6. You can report to the police (991) or get legal support from EWLA. TODO: verify which police units\n   handle online abuse cases.\n\nIf a deadline is close and you feel unsafe, call the GBV helpline 7711 or the police on 991."
+  },
+  {
+    "id": "stopncii-takeitdown",
+    "title": "StopNCII and Take It Down (stopping intimate images being shared)",
+    "language": "en",
+    "source": "Public information from StopNCII.org and NCMEC Take It Down (TODO: verify current partners and eligibility)",
+    "lastUpdated": "2026-12-04",
+    "audience": "survivor",
+    "verifiedBy": null,
+    "needsNativeReview": false,
+    "body": "# StopNCII and Take It Down\n\nBoth services work with hashes. A hash is a digital fingerprint of an image, made on your own device.\nThe image itself is not uploaded.\n\nStopNCII (stopncii.org)\n- For adults (18 and over) whose intimate images are shared or threatened to be shared without consent.\n- Participating platforms use the hash to detect and block matching images. TODO: verify the current\n  list of participating platforms.\n\nTake It Down (takeitdown.ncmec.org)\n- For images or videos taken when the person in them was under 18.\n- Run by the US National Center for Missing & Exploited Children (NCMEC). Participating platforms use\n  the hash to find and remove matching content. TODO: verify current participating platforms.\n\nLimits\n- These services only work on participating platforms. They cannot remove images from private chats\n  or from sites that do not take part.\n- A hash may not match an image that was heavily edited or cropped.\n\nZagol's Photo Shield also works with hashes made on your device and never receives your images.\nIf a photo shows someone under 18, Zagol only gives guidance and does not process the image."
+  }
+]

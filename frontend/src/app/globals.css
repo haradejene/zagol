@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ZAGOL APP TOKENS: calm, professional, trauma-informed.
+   The home page uses its own fixed hex colours and is not affected.
+   Brand family kept (rose, teal-emerald, warm cream) but desaturated
+   for long, stressful sessions. Every text pairing passes WCAG AA:
+     white on emerald #0F766E   5.5:1    white on rose #B94A64  5.0:1
+     ink-muted on white         7.2:1    ink-muted on canvas    6.2:1
+   ============================================================ */
+
+:root {
+  --pink: 185 74 100;          /* #B94A64 brand rose (sparingly) */
+  --pink-strong: 158 60 83;    /* #9E3C53 */
+  --pink-soft: 251 239 242;    /* #FBEFF2 */
+
+  --cream: 239 228 216;        /* #EFE4D8 warm accent surface */
+  --cream-light: 255 255 255;  /* #FFFFFF cards and inputs */
+  --cream-subtle: 246 241 236; /* #F6F1EC muted surface */
+  --canvas: 250 247 244;       /* #FAF7F4 page background */
+
+  --emerald: 15 118 110;       /* #0F766E primary action (calm teal) */
+  --emerald-strong: 17 94 89;  /* #115E59 hover, active text */
+  --emerald-soft: 230 242 240; /* #E6F2F0 active nav, success */
+
+  --ink-strong: 31 26 28;      /* #1F1A1C headings */
+  --ink: 58 50 53;             /* #3A3235 body */
+  --ink-muted: 94 83 87;       /* #5E5357 secondary text */
+  --ink-faint: 125 114 118;    /* #7D7276 hints, placeholders */
+
+  --line: 232 224 216;         /* #E8E0D8 borders */
+  --line-strong: 214 203 192;  /* #D6CBC0 input borders */
+
+  --danger: 180 35 24;         /* #B42318 panic, delete */
+  --danger-soft: 254 243 242;  /* #FEF3F2 */
+}
+
+@theme inline {
+  --color-pink: rgb(var(--pink));
+  --color-pink-strong: rgb(var(--pink-strong));
+  --color-pink-soft: rgb(var(--pink-soft));
+
+  --color-cream: rgb(var(--cream));
+  --color-cream-light: rgb(var(--cream-light));
+  --color-cream-subtle: rgb(var(--cream-subtle));
+
+  --color-emerald: rgb(var(--emerald));
+  --color-emerald-strong: rgb(var(--emerald-strong));
+  --color-emerald-soft: rgb(var(--emerald-soft));
+
+  --color-ink-strong: rgb(var(--ink-strong));
+  --color-ink: rgb(var(--ink));
+  --color-ink-muted: rgb(var(--ink-muted));
+  --color-ink-faint: rgb(var(--ink-faint));
+  --color-line: rgb(var(--line));
+  --color-line-strong: rgb(var(--line-strong));
+
+  --color-canvas: rgb(var(--canvas));
+  --color-danger: rgb(var(--danger));
+  --color-danger-soft: rgb(var(--danger-soft));
+
+  --color-background: rgb(var(--canvas));
+  --color-foreground: rgb(var(--ink-strong));
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+  /* App screens only (class app-shell); self-hosted via @fontsource, no third-party request. */
+  --font-app: "Noto Sans Variable", "Noto Sans Ethiopic Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(236 86 119 / 0.16);
+  color: rgb(var(--ink-strong));
+}
+
+:focus-visible {
+  outline: 2px solid #EC5677; /* home page ring, unchanged */
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* App screens: calm type and a teal focus ring that is visible on every surface. */
+.app-shell {
+  font-family: var(--font-app);
+  font-feature-settings: "kern";
+  line-height: 1.55;
+}
+.app-shell :focus-visible {
+  outline-color: rgb(var(--emerald));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--line-strong));
+  border-radius: 9999px;
+}

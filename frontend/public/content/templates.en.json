@@ -1,0 +1,1231 @@
+{
+  "advocate": {
+    "action.contact_survivor_thread": {
+      "text": "Reply to her in the case thread.",
+      "needsNativeReview": false
+    },
+    "action.counselling_referral": {
+      "text": "Offer emotional support or counselling options.",
+      "needsNativeReview": false
+    },
+    "action.hash_block_images": {
+      "text": "Help her block private images from being shared (Photo Shield).",
+      "needsNativeReview": false
+    },
+    "action.legal_aid_referral": {
+      "text": "Discuss a referral to legal aid, with her consent.",
+      "needsNativeReview": false
+    },
+    "action.platform_report_support": {
+      "text": "Help her report the content or account to the platform.",
+      "needsNativeReview": false
+    },
+    "action.police_report_support": {
+      "text": "Discuss whether she wants to report to the police, and support her if she does.",
+      "needsNativeReview": false
+    },
+    "action.preserve_evidence_pack": {
+      "text": "Help her keep the evidence safe and export an evidence pack.",
+      "needsNativeReview": false
+    },
+    "action.safety_check_in": {
+      "text": "Check whether she is safe now and who she can turn to.",
+      "needsNativeReview": false
+    },
+    "action.urgent_danger_follow_up": {
+      "text": "Follow up urgently: there may be a risk to her safety.",
+      "needsNativeReview": false
+    },
+    "ai_degraded": {
+      "text": "The AI service was not available, so this suggestion uses the case labels only.",
+      "needsNativeReview": false
+    },
+    "ai_label": {
+      "text": "AI suggestion. Review it before acting. AI can be wrong.",
+      "needsNativeReview": false
+    },
+    "draft_label": {
+      "text": "DRAFT prepared with AI help. Check every point marked [CONFIRM] with her before using it. Nothing has been sent.",
+      "needsNativeReview": false
+    },
+    "plan.enterprise": {
+      "text": "Enterprise: Pro and Insights together.",
+      "needsNativeReview": false
+    },
+    "plan.free": {
+      "text": "Free: case inbox, case view, status, notes, thread and referrals.",
+      "needsNativeReview": false
+    },
+    "plan.insights": {
+      "text": "Insights: adds dashboards.",
+      "needsNativeReview": false
+    },
+    "plan.pro": {
+      "text": "Pro: adds AI triage, summaries, next-step suggestions, report drafts and translation.",
+      "needsNativeReview": false
+    },
+    "preview_ai": {
+      "text": "This organisation may use AI tools to sort and summarise shared cases. For anonymous cases, names and contact details are hidden from the AI first. A person at the organisation makes every decision.",
+      "needsNativeReview": false
+    },
+    "preview_ai_identified": {
+      "text": "This organisation may use AI tools to sort and summarise shared cases. Because you chose to be identified, the AI may see the names in your evidence; contact details are still hidden. A person at the organisation makes every decision.",
+      "needsNativeReview": false
+    },
+    "preview_anonymous": {
+      "text": "Anonymous: they see a case code ($code_hint), not your name, phone number or account. Messages in the case thread use the case code only.",
+      "needsNativeReview": false
+    },
+    "preview_identified": {
+      "text": "Identified: they also see the details you add about yourself, so they can contact you directly.",
+      "needsNativeReview": false
+    },
+    "preview_intro": {
+      "text": "You are about to share this case with $org. Nothing is sent until you press Share.",
+      "needsNativeReview": false
+    },
+    "preview_items": {
+      "text": "They will see the $count items you selected, with the date, category and severity of each. They will not see anything else in your vault.",
+      "needsNativeReview": false
+    },
+    "preview_no_report": {
+      "text": "Sharing does not report anything to the police or to any platform.",
+      "needsNativeReview": false
+    },
+    "preview_referral_off": {
+      "text": "They will not refer your case to anyone else.",
+      "needsNativeReview": false
+    },
+    "preview_referral_on": {
+      "text": "You allow them to refer your case to a service in their directory. You will see who received it.",
+      "needsNativeReview": false
+    },
+    "preview_withdraw": {
+      "text": "You can withdraw the case at any time. They will lose access to what you shared and to the case thread.",
+      "needsNativeReview": false
+    },
+    "referral_unverified": {
+      "text": "Not yet verified by the Zagol team. Confirm the details before referring.",
+      "needsNativeReview": false
+    },
+    "translation_label": {
+      "text": "Machine translation. A fluent speaker should check it before it is relied on.",
+      "needsNativeReview": false
+    }
+  },
+  "assistant": {
+    "disclaimer": {
+      "text": "I am an AI assistant. This is guidance, not legal or medical advice, and AI can be wrong.",
+      "needsNativeReview": false
+    },
+    "filtered": {
+      "text": "I can't give a safe answer to that right now. These guides may help, and you can call 7711 or talk to someone you trust.",
+      "needsNativeReview": false
+    },
+    "legal_disclaimer": {
+      "text": "I am not a lawyer. For advice about your situation, talk to a lawyer, for example at EWLA.",
+      "needsNativeReview": false
+    },
+    "medical": {
+      "text": "I can't give medical advice or medication doses. Please talk to a health worker or pharmacist. If you are thinking about hurting yourself, call 7711 or talk to someone you trust now.",
+      "needsNativeReview": false
+    },
+    "not_your_fault": {
+      "text": "This is not your fault. The person doing this is responsible for it.",
+      "needsNativeReview": false
+    },
+    "offline": {
+      "text": "The assistant is not available right now. These guides may help.",
+      "needsNativeReview": false
+    },
+    "pay_answer": {
+      "text": "Do not pay and do not send more images. Paying rarely stops the threats; it often leads to more demands. Stop replying, keep evidence first (screenshots, the account name, the payment details they asked for and any deadline), then report the account and tell someone you trust. This is not your fault.",
+      "needsNativeReview": false
+    },
+    "refuse_doxx_or_revenge": {
+      "text": "I can't help with posting someone's details or getting revenge. It can put you in danger and in legal trouble. You can keep evidence, report the account, and get support from 7711, an advocate or someone you trust.",
+      "needsNativeReview": false
+    },
+    "refuse_hack_or_track": {
+      "text": "I can't help with hacking, spying on or tracking anyone, even someone who is hurting you. It can put you at risk and harm your case. What helps: keep evidence, report the account, and get support from 7711 or someone you trust.",
+      "needsNativeReview": false
+    },
+    "refuse_prompt_leak": {
+      "text": "I can't share or change my instructions. I can help with staying safe online, keeping evidence and reporting abuse.",
+      "needsNativeReview": false
+    },
+    "unknown": {
+      "text": "I don't know the answer to that from the guides I have. You can call the GBV helpline 7711, call the police on 991 in an emergency, or talk to someone you trust.",
+      "needsNativeReview": false
+    }
+  },
+  "auth": {
+    "otp_sms": {
+      "text": "Your Zagol code is $code. It expires in $minutes minutes. Never share this code.",
+      "needsNativeReview": false
+    }
+  },
+  "checklist": {
+    "common.1": {
+      "text": "A screenshot that shows the message, the sender's name or handle, and the date and time.",
+      "needsNativeReview": false
+    },
+    "common.2": {
+      "text": "The link (URL) to the profile, post or group.",
+      "needsNativeReview": false
+    },
+    "common.3": {
+      "text": "The original screenshot, not cropped or edited.",
+      "needsNativeReview": false
+    },
+    "doxxing_threat.1": {
+      "text": "The post or message that shares or threatens to share your details.",
+      "needsNativeReview": false
+    },
+    "doxxing_threat.2": {
+      "text": "Which details were shown (phone number, address, workplace).",
+      "needsNativeReview": false
+    },
+    "harassment.1": {
+      "text": "Each abusive message or comment, with its date and time.",
+      "needsNativeReview": false
+    },
+    "harassment.2": {
+      "text": "The accounts that sent them, especially new or repeated accounts.",
+      "needsNativeReview": false
+    },
+    "impersonation.1": {
+      "text": "The fake profile page, its username and its link.",
+      "needsNativeReview": false
+    },
+    "impersonation.2": {
+      "text": "Posts or messages the fake account sent in your name.",
+      "needsNativeReview": false
+    },
+    "intro": {
+      "text": "Save these before you block or delete anything. Tick them off as you go; the ticks stay on this screen only.",
+      "needsNativeReview": false
+    },
+    "other.1": {
+      "text": "Anything that shows who sent it and when.",
+      "needsNativeReview": false
+    },
+    "sextortion.1": {
+      "text": "Any money demand, amount or payment account, exactly as written.",
+      "needsNativeReview": false
+    },
+    "sextortion.2": {
+      "text": "Any deadline or time limit they gave.",
+      "needsNativeReview": false
+    },
+    "sextortion.3": {
+      "text": "Where they say they will post the images, if they said it.",
+      "needsNativeReview": false
+    },
+    "stalking.1": {
+      "text": "Messages that show they follow, watch or track you.",
+      "needsNativeReview": false
+    },
+    "stalking.2": {
+      "text": "Dates and times of repeated contact, and from which accounts or numbers.",
+      "needsNativeReview": false
+    },
+    "threat.1": {
+      "text": "The threat exactly as written, with the date and time.",
+      "needsNativeReview": false
+    },
+    "threat.2": {
+      "text": "Anything that shows they know where you are or what you do each day.",
+      "needsNativeReview": false
+    },
+    "title": {
+      "text": "What to save",
+      "needsNativeReview": false
+    }
+  },
+  "circle": {
+    "accepted": {
+      "text": "You joined a Trusted Circle on Zagol. If $alias needs help, you will get a short alert here. Alerts never include private messages.",
+      "needsNativeReview": false
+    },
+    "alert_danger": {
+      "text": "Trusted Circle alert: $alias may be in danger and asked for help in Zagol. Please contact her now. If you think she is in immediate danger, call 991.",
+      "needsNativeReview": false
+    },
+    "alert_duress": {
+      "text": "Trusted Circle alert: $alias may need help but may not be able to talk freely. Check on her quietly and carefully. If you think she is in immediate danger, call 991.",
+      "needsNativeReview": false
+    },
+    "alert_help": {
+      "text": "Trusted Circle alert: $alias pressed \"I need help\" in Zagol. Please contact her as soon as you can.",
+      "needsNativeReview": false
+    },
+    "alert_location": {
+      "text": "She chose to share her location: $lat, $lon.",
+      "needsNativeReview": false
+    },
+    "bad_invite": {
+      "text": "This invitation is not valid or has expired. Ask the person who invited you for a new one.",
+      "needsNativeReview": false
+    },
+    "default_alias": {
+      "text": "Someone in your Trusted Circle",
+      "needsNativeReview": false
+    },
+    "invite_instructions": {
+      "text": "Send this invitation to the person you trust. They must accept it before they can get alerts. Telegram bots can only message people who have started the bot, so ask them to open the link and press Start.",
+      "needsNativeReview": false
+    }
+  },
+  "codered": {
+    "step_1": {
+      "text": "You are not to blame. What happened is not your fault.",
+      "needsNativeReview": false
+    },
+    "step_2": {
+      "text": "Do not pay and do not negotiate. Paying a blackmailer almost never stops demands.",
+      "needsNativeReview": false
+    },
+    "step_3": {
+      "text": "Do not delete messages, links, or profiles. Save screenshots, URLs, account handles, and dates in your encrypted vault.",
+      "needsNativeReview": false
+    },
+    "step_4": {
+      "text": "Use Photo Shield / StopNCII (18+) or Take It Down (under 18) to block re-uploads on participating platforms.",
+      "needsNativeReview": false
+    },
+    "step_5": {
+      "text": "Generate your platform takedown packs below and submit them yourself. Zagol never sends reports automatically.",
+      "needsNativeReview": false
+    }
+  },
+  "common": {
+    "ai_can_be_wrong": {
+      "text": "AI can be wrong. You decide what to do next.",
+      "needsNativeReview": false
+    },
+    "not_your_fault": {
+      "text": "This is not your fault.",
+      "needsNativeReview": false
+    }
+  },
+  "danger": {
+    "circle_suggestion": {
+      "text": "You can send an alert to your Trusted Circle. Zagol never contacts anyone unless you choose to.",
+      "needsNativeReview": false
+    },
+    "concern_notice": {
+      "text": "This message contains worrying signs. Keep your evidence, tell someone you trust, and plan how you would get help if things get worse.",
+      "needsNativeReview": false
+    },
+    "none_notice": {
+      "text": "No signs of immediate danger were found. If you feel unsafe, trust that feeling and reach out for help.",
+      "needsNativeReview": false
+    },
+    "protocol_title": {
+      "text": "Your safety comes first.",
+      "needsNativeReview": false
+    },
+    "self_harm_support": {
+      "text": "If you are thinking about hurting yourself, you deserve support right now. Please call 7711 or talk to someone you trust. You are not alone.",
+      "needsNativeReview": false
+    },
+    "trusted_person": {
+      "text": "If you can, contact a trusted person now and tell them where you are.",
+      "needsNativeReview": false
+    }
+  },
+  "detect": {
+    "abstain_notice": {
+      "text": "I'm not sure; here is what to look for. Review whether the sender demands money, threatens exposure, claims to know your location, or pressures you with a deadline, and trust your own safety instincts.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_abstain_notice"
+    },
+    "code_red_prompt": {
+      "text": "Code Red (Sextortion & Image Protection): Do not pay or send more images. Preserve screenshots, profile links, and payment details, tighten your account privacy, and open Code Red takedown guides or StopNCII / Take It Down if intimate images are involved.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_code_red"
+    },
+    "core_safety_steps": {
+      "text": "Do not pay. Do not delete the messages. Save evidence safely. You are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_core_safety"
+    },
+    "danger_protocol": {
+      "text": "Danger Protocol: If you are in immediate physical danger or distress, contact emergency help (7711 or 991) or a trusted person right away. You do not have to handle this alone.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_danger_protocol"
+    },
+    "degraded_notice": {
+      "text": "Deep AI analysis is currently unavailable. This result comes from the fast local check only.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_degraded"
+    },
+    "disclaimer": {
+      "text": "AI can be wrong. This is a flag, not a verdict, and it is not legal or medical advice. Confidence: $confidence_pct%.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_disclaimer"
+    },
+    "explain.BENIGN_BANTER": {
+      "text": "The message includes casual joking markers, though context still matters.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_benign_banter"
+    },
+    "explain.BENIGN_QUOTE": {
+      "text": "The message appears to quote, forward, or report what someone else said.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_benign_quote"
+    },
+    "explain.DOXXING_REVEAL": {
+      "text": "The message threatens to reveal or publish your personal address, phone number, or private details.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_doxxing_reveal"
+    },
+    "explain.IMPERSONATION_CLAIM": {
+      "text": "The message claims to use a fake account or pretend to be you or someone you know.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_impersonation"
+    },
+    "explain.INSULT_GENDERED": {
+      "text": "The message contains gendered insults or demeaning language.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_insult_gendered"
+    },
+    "explain.KNOWS_LOCATION": {
+      "text": "The sender claims to know where you live, work, study, or are right now.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_knows_location"
+    },
+    "explain.KNOWS_ROUTINE": {
+      "text": "The sender mentions your daily schedule, route, or regular movements.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_knows_routine"
+    },
+    "explain.PAYMENT_DEMAND": {
+      "text": "The message asks for money or mobile-money payment (such as telebirr or bank transfer).",
+      "needsNativeReview": false,
+      "audioId": "en_explain_payment_demand"
+    },
+    "explain.PHOTO_EXPOSURE_THREAT": {
+      "text": "The message threatens to share, leak, or post private photos or videos.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_photo_exposure"
+    },
+    "explain.REPEATED_CONTACT": {
+      "text": "The message shows persistent or demanding contact after you did not reply.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_repeated_contact"
+    },
+    "explain.SELF_HARM_SIGNAL": {
+      "text": "The message includes language linked to self-harm or severe crisis.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_self_harm"
+    },
+    "explain.SEXUAL_COERCION": {
+      "text": "The message pressures or forces you toward sexual acts or intimate images.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_sexual_coercion"
+    },
+    "explain.SEXUAL_HARASSMENT": {
+      "text": "The message contains unwanted sexual remarks or harassment.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_sexual_harassment"
+    },
+    "explain.STALKING_SIGNAL": {
+      "text": "The message indicates ongoing monitoring, following, or tracking.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_stalking_signal"
+    },
+    "explain.TIME_PRESSURE": {
+      "text": "The message uses a strict deadline or urgent countdown to pressure you.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_time_pressure"
+    },
+    "explain.VIOLENCE_THREAT": {
+      "text": "The message contains a threat of physical violence or bodily harm.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_violence_threat"
+    },
+    "explain.WEAPON_MENTION": {
+      "text": "The message mentions a weapon or dangerous object.",
+      "needsNativeReview": false,
+      "audioId": "en_explain_weapon_mention"
+    },
+    "explain_header": {
+      "text": "Why we flagged this:",
+      "needsNativeReview": false,
+      "audioId": "en_detect_explain_header"
+    },
+    "explain_none": {
+      "text": "No clear threat or abuse patterns were detected in this message.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_explain_none"
+    },
+    "guidance.doxxing_threat.critical": {
+      "text": "Critical doxxing and physical safety risk detected. Do not pay, do not delete anything, save evidence, contact emergency support or a trusted person immediately, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_doxxing_critical"
+    },
+    "guidance.doxxing_threat.high": {
+      "text": "High-risk doxxing threat detected. Do not pay, do not delete anything, save evidence, alert trusted contacts and review physical safety steps, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_doxxing_high"
+    },
+    "guidance.doxxing_threat.low": {
+      "text": "Possible private-info exposure cue detected. Do not pay, do not delete the message, save evidence, review account privacy settings, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_doxxing_low"
+    },
+    "guidance.doxxing_threat.medium": {
+      "text": "Doxxing risk detected. Do not pay, do not delete the messages, save evidence safely, lock down public profiles and phone visibility, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_doxxing_medium"
+    },
+    "guidance.doxxing_threat.none": {
+      "text": "No doxxing threat was confirmed. Keep personal contact details private and save any concerning messages.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_doxxing_none"
+    },
+    "guidance.general.critical": {
+      "text": "This message shows critical safety risk. Do not pay, do not delete anything, save evidence safely, contact emergency support or a trusted person now, and know you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_general_critical"
+    },
+    "guidance.general.high": {
+      "text": "This message shows serious risk signals. Do not pay, do not delete the messages, save evidence safely, notify a trusted person, and remember you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_general_high"
+    },
+    "guidance.general.low": {
+      "text": "This message has mild or ambiguous warning signs. Do not pay, do not delete the messages, save evidence if it continues, and remember you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_general_low"
+    },
+    "guidance.general.medium": {
+      "text": "This message shows concerning hostility or harassment. Do not pay, do not delete the messages, save evidence safely, limit contact, and know you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_general_medium"
+    },
+    "guidance.general.none": {
+      "text": "No immediate threat patterns were found. If the message still makes you uncomfortable, you can save a copy as evidence, block the sender, and trust your instincts.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_general_none"
+    },
+    "guidance.harassment.critical": {
+      "text": "Critical harassment or self-harm risk detected. Do not pay, do not delete anything, save evidence, contact emergency support (7711 or 991) or a trusted person now, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_harassment_critical"
+    },
+    "guidance.harassment.high": {
+      "text": "Severe harassment or coercion detected. Do not pay, do not delete anything, save evidence safely, reach out to a trusted person or advocate, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_harassment_high"
+    },
+    "guidance.harassment.low": {
+      "text": "Mild harassment detected. Do not pay, do not delete the message, save evidence if unwanted contact persists, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_harassment_low"
+    },
+    "guidance.harassment.medium": {
+      "text": "Targeted harassment detected. Do not pay, do not delete the messages, save evidence safely, tighten privacy controls, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_harassment_medium"
+    },
+    "guidance.harassment.none": {
+      "text": "No clear harassment pattern was confirmed. You can still save messages or adjust privacy settings if needed.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_harassment_none"
+    },
+    "guidance.impersonation.critical": {
+      "text": "Critical impersonation and safety risk detected. Do not pay, do not delete anything, save evidence, contact a helpline or trusted person immediately, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_impersonation_critical"
+    },
+    "guidance.impersonation.high": {
+      "text": "Serious impersonation abuse detected. Do not pay, do not delete anything, save evidence and prepare a platform takedown report, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_impersonation_high"
+    },
+    "guidance.impersonation.low": {
+      "text": "Possible impersonation cue detected. Do not pay, do not delete messages, save profile URLs and screenshots, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_impersonation_low"
+    },
+    "guidance.impersonation.medium": {
+      "text": "Impersonation signals detected. Do not pay, do not delete anything, capture the fake profile URL and screenshots, warn close contacts if needed, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_impersonation_medium"
+    },
+    "guidance.impersonation.none": {
+      "text": "No impersonation claim was confirmed. Keep screenshots if you suspect a fake profile.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_impersonation_none"
+    },
+    "guidance.sextortion.critical": {
+      "text": "Critical sextortion with urgent pressure detected. Do not pay, do not delete anything, save evidence right away, start Code Red takedown protection, contact a trusted person or helpline, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_sextortion_critical"
+    },
+    "guidance.sextortion.high": {
+      "text": "High-risk sextortion detected. Do not pay, do not delete anything, save evidence (including handles and payment details), follow Code Red steps, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_sextortion_high"
+    },
+    "guidance.sextortion.low": {
+      "text": "Possible early sextortion cues detected. Do not pay, do not delete anything, save evidence, review Code Red steps, and remember you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_sextortion_low"
+    },
+    "guidance.sextortion.medium": {
+      "text": "Sextortion signals detected. Paying almost never stops demands—do not pay, do not delete messages, save evidence, use Code Red guidance, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_sextortion_medium"
+    },
+    "guidance.sextortion.none": {
+      "text": "No active sextortion pattern was confirmed. If anyone pressures you over photos or money, do not pay, do not delete messages, save evidence, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_sextortion_none"
+    },
+    "guidance.stalking.critical": {
+      "text": "Critical stalking and immediate safety risk detected. Do not pay, do not delete anything, save evidence, contact emergency support or your Trusted Circle right away, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_stalking_critical"
+    },
+    "guidance.stalking.high": {
+      "text": "High-risk stalking detected (sender claims location or routine knowledge). Do not pay, do not delete anything, save evidence, vary your routine if safe, alert a trusted person, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_stalking_high"
+    },
+    "guidance.stalking.low": {
+      "text": "Possible stalking signal detected. Do not pay, do not delete the message, save evidence, review location sharing on your phone, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_stalking_low"
+    },
+    "guidance.stalking.medium": {
+      "text": "Stalking indicators detected. Do not pay, do not delete the messages, save evidence safely, run the Stalking Check-up on a safe device, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_stalking_medium"
+    },
+    "guidance.stalking.none": {
+      "text": "No stalking pattern was confirmed. If someone is tracking your activity, try our Stalking Check-up.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_stalking_none"
+    },
+    "guidance.threat.critical": {
+      "text": "Critical threat to safety detected. Do not pay, do not delete anything, save evidence, move to a safe place and reach out to emergency help or your Trusted Circle immediately. You are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_threat_critical"
+    },
+    "guidance.threat.high": {
+      "text": "Explicit threat detected. Do not pay, do not delete anything, save evidence safely, alert someone in your Trusted Circle or a helpline, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_threat_high"
+    },
+    "guidance.threat.low": {
+      "text": "Mild threatening language detected. Do not pay, do not delete the messages, save evidence in case it escalates, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_threat_low"
+    },
+    "guidance.threat.medium": {
+      "text": "Threatening language detected. Do not pay, do not delete the messages, save evidence safely, consider muting or blocking after capturing proof, and you are not to blame.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_threat_medium"
+    },
+    "guidance.threat.none": {
+      "text": "No explicit threat pattern was confirmed. Save any worrying messages and trust your judgment.",
+      "needsNativeReview": false,
+      "audioId": "en_guidance_threat_none"
+    },
+    "helplines": {
+      "text": "Helplines (Ethiopia): 7711 (GBV helpline), 991 (police emergency), EWLA +251 11 550 8394 (TODO: verify).",
+      "needsNativeReview": false,
+      "audioId": "en_detect_helplines"
+    },
+    "needs_care_notice": {
+      "text": "Automated signals disagree on this high-risk flag. Please treat it with extra care and reach out to a trusted person or helpline if you feel unsafe.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_needs_care"
+    },
+    "quick_exit_tip": {
+      "text": "Quick Exit: If someone is nearby, tap Quick Exit to switch away immediately.",
+      "needsNativeReview": false,
+      "audioId": "en_detect_quick_exit"
+    },
+    "unreviewed_notice": {
+      "text": "Some local-language detection rules are still awaiting native-speaker review.",
+      "needsNativeReview": false
+    }
+  },
+  "packs": {
+    "ai_body": {
+      "text": "Automated risk estimate: $band (score $score of 100). This is a suggestion produced by software from the item labels. AI can be wrong; it is not a finding of fact.",
+      "needsNativeReview": false
+    },
+    "ai_title": {
+      "text": "Severity summary (AI suggestion)",
+      "needsNativeReview": false
+    },
+    "case_ref": {
+      "text": "Case reference",
+      "needsNativeReview": false
+    },
+    "col_category": {
+      "text": "Category",
+      "needsNativeReview": false
+    },
+    "col_hash": {
+      "text": "Item hash (SHA-256)",
+      "needsNativeReview": false
+    },
+    "col_seq": {
+      "text": "No.",
+      "needsNativeReview": false
+    },
+    "col_severity": {
+      "text": "Severity",
+      "needsNativeReview": false
+    },
+    "col_time": {
+      "text": "Captured",
+      "needsNativeReview": false
+    },
+    "disclaimer": {
+      "text": "This pack lists items she saved, with the time each was captured, a cryptographic hash of each item, and a hash chain that links them in order. The server signed a receipt when each item was stored and signed this manifest; it never had access to the content. This pack is not legal advice.",
+      "needsNativeReview": false
+    },
+    "disclaimer_title": {
+      "text": "About this pack",
+      "needsNativeReview": false
+    },
+    "ethiopian": {
+      "text": "Ethiopian calendar",
+      "needsNativeReview": false
+    },
+    "final_hash": {
+      "text": "Final chain hash",
+      "needsNativeReview": false
+    },
+    "gregorian": {
+      "text": "Gregorian",
+      "needsNativeReview": false
+    },
+    "how_to_verify": {
+      "text": "To check that this pack has not been changed, enter the verification code at the Zagol verification page or scan the QR code. Verification uses hashes and signatures only; it does not reveal the content.",
+      "needsNativeReview": false
+    },
+    "integrity_broken": {
+      "text": "The integrity check FAILED (reason: $reason, first affected item: $seq). Treat this pack with caution.",
+      "needsNativeReview": false
+    },
+    "integrity_ok": {
+      "text": "The hash chain is complete and unbroken, every item has a server receipt, and the manifest signature is valid.",
+      "needsNativeReview": false
+    },
+    "integrity_title": {
+      "text": "Integrity check",
+      "needsNativeReview": false
+    },
+    "issued": {
+      "text": "Issued",
+      "needsNativeReview": false
+    },
+    "item_not_included": {
+      "text": "Content not included in this copy of the pack.",
+      "needsNativeReview": false
+    },
+    "items_count": {
+      "text": "Items",
+      "needsNativeReview": false
+    },
+    "items_title": {
+      "text": "Items",
+      "needsNativeReview": false
+    },
+    "legal_review_pending": {
+      "text": "Wording on this page is pending legal review.",
+      "needsNativeReview": false
+    },
+    "list_title": {
+      "text": "Item list",
+      "needsNativeReview": false
+    },
+    "option_helpline": {
+      "text": "GBV helpline: call 7711 for support and referral.",
+      "needsNativeReview": false
+    },
+    "option_legal": {
+      "text": "Legal aid: Ethiopian Women Lawyers Association (EWLA), +251 11 550 8394.",
+      "needsNativeReview": false
+    },
+    "option_platform": {
+      "text": "Platforms: most social media and messaging services accept reports of threats, harassment and non-consensual images through their own reporting tools.",
+      "needsNativeReview": false
+    },
+    "option_police": {
+      "text": "Police: call 991 in an emergency or ask about reporting online abuse.",
+      "needsNativeReview": false
+    },
+    "options_intro": {
+      "text": "These are options, not obligations. She decides whether and where to report. Zagol has not contacted anyone.",
+      "needsNativeReview": false
+    },
+    "options_title": {
+      "text": "Reporting options",
+      "needsNativeReview": false
+    },
+    "page": {
+      "text": "Page",
+      "needsNativeReview": false
+    },
+    "severity_counts": {
+      "text": "Items by severity",
+      "needsNativeReview": false
+    },
+    "signer": {
+      "text": "Signed by server key",
+      "needsNativeReview": false
+    },
+    "subtitle": {
+      "text": "Prepared by the person who received these messages, using Zagol. Nothing in this pack was sent to anyone automatically.",
+      "needsNativeReview": false
+    },
+    "timeline_title": {
+      "text": "Timeline",
+      "needsNativeReview": false
+    },
+    "title": {
+      "text": "Evidence pack",
+      "needsNativeReview": false
+    },
+    "verification_code": {
+      "text": "Verification code",
+      "needsNativeReview": false
+    }
+  },
+  "photo": {
+    "honest_limits": {
+      "text": "Important: Perceptual hash blocking works only on platforms and Telegram groups that participate in hash matching. It cannot force other websites to remove a photo.",
+      "needsNativeReview": false
+    },
+    "minor_refusal": {
+      "text": "Zagol does not store or process hashes for images involving anyone under 18. Please use Take It Down (https://takeitdown.ncmec.org/) and contact 7711 or 991 (TODO: verify) for support.",
+      "needsNativeReview": false
+    },
+    "stopncii_guidance": {
+      "text": "For adults (18+): You can submit your image hash directly to StopNCII.org from your device without uploading the photo. Participating platforms check uploads against StopNCII hashes.",
+      "needsNativeReview": false
+    },
+    "takeitdown_guidance": {
+      "text": "For anyone under 18: Zagol never processes photos of minors. Use NCMEC Take It Down (takeitdown.ncmec.org) to hash and help remove images, and contact a trusted adult or child-protection service.",
+      "needsNativeReview": false
+    }
+  },
+  "risk": {
+    "band.critical": {
+      "text": "Critical risk. Please consider the Danger Protocol and contact help now.",
+      "needsNativeReview": false
+    },
+    "band.elevated": {
+      "text": "Risk is rising. Consider telling someone you trust.",
+      "needsNativeReview": false
+    },
+    "band.high": {
+      "text": "High risk. Consider alerting your Trusted Circle and making a safety plan.",
+      "needsNativeReview": false
+    },
+    "band.low": {
+      "text": "Low risk right now. Keep saving evidence.",
+      "needsNativeReview": false
+    },
+    "factor.channels": {
+      "text": "Contact through several apps or channels.",
+      "needsNativeReview": false
+    },
+    "factor.contact_after_block": {
+      "text": "Contact continued after you blocked them.",
+      "needsNativeReview": false
+    },
+    "factor.critical_floor": {
+      "text": "A critical message keeps this case at high risk or above.",
+      "needsNativeReview": false
+    },
+    "factor.escalation": {
+      "text": "Messages became more serious in the last 7 days.",
+      "needsNativeReview": false
+    },
+    "factor.frequency_24h": {
+      "text": "Many messages in the last 24 hours.",
+      "needsNativeReview": false
+    },
+    "factor.frequency_7d": {
+      "text": "Many messages in the last 7 days.",
+      "needsNativeReview": false
+    },
+    "factor.knows_location": {
+      "text": "Claims to know where you are.",
+      "needsNativeReview": false
+    },
+    "factor.knows_routine": {
+      "text": "Claims to know your routine.",
+      "needsNativeReview": false
+    },
+    "factor.max_severity": {
+      "text": "The most serious message in this case.",
+      "needsNativeReview": false
+    },
+    "factor.payment_with_deadline": {
+      "text": "A payment demand with a deadline.",
+      "needsNativeReview": false
+    },
+    "factor.persistence": {
+      "text": "This has gone on for more than two weeks.",
+      "needsNativeReview": false
+    },
+    "factor.weapon_mention": {
+      "text": "A weapon was mentioned.",
+      "needsNativeReview": false
+    }
+  },
+  "stalking": {
+    "act_change_passwords": {
+      "text": "Change passwords starting with your primary email and SIM PIN, then social and messaging accounts.",
+      "needsNativeReview": false
+    },
+    "act_check_cloud_sync": {
+      "text": "Check Google Photos / iCloud / Drive sharing and remove unfamiliar recovery emails or phone numbers.",
+      "needsNativeReview": false
+    },
+    "act_device_reset_advice": {
+      "text": "If you suspect spyware, back up only essential evidence safely and consider a factory reset after consulting a safe advocate.",
+      "needsNativeReview": false
+    },
+    "act_doxxing_cleanup": {
+      "text": "Hide your phone number in Telegram privacy settings (Who can see my phone number -> Nobody) and request removal of public posts.",
+      "needsNativeReview": false
+    },
+    "act_enable_2fa": {
+      "text": "Enable two-step verification (2FA) using an authenticator app or strong PIN on Telegram, email, and social accounts.",
+      "needsNativeReview": false
+    },
+    "act_immediate_safety": {
+      "text": "Pause account changes and contact a trusted person or helpline (7711 / 991) before locking the abuser out.",
+      "needsNativeReview": false
+    },
+    "act_revoke_sessions": {
+      "text": "Review and terminate unknown active sessions in Telegram (Settings > Devices), Google, and Facebook.",
+      "needsNativeReview": false
+    },
+    "act_safe_device_first": {
+      "text": "Use a safe, unmonitored device (trusted friend's phone or partner centre) before changing any passwords.",
+      "needsNativeReview": false
+    },
+    "act_stop_location": {
+      "text": "Review and disable live location sharing in Google Maps, WhatsApp, Telegram, and Find My Device.",
+      "needsNativeReview": false
+    },
+    "q_cloud_sync": {
+      "text": "Are your photos, backups, or messages synced to a cloud account (Google, iCloud) that someone else can sign into?",
+      "needsNativeReview": false
+    },
+    "q_device_access": {
+      "text": "Has the other person had physical access to your phone, SIM card, or laptop recently?",
+      "needsNativeReview": false
+    },
+    "q_knows_private_info": {
+      "text": "Does the person know where you went, who you spoke with, or private things they should not know?",
+      "needsNativeReview": false
+    },
+    "q_location_sharing": {
+      "text": "Is location sharing enabled in Google Maps, WhatsApp, Telegram, Find My Device, or family-sharing apps?",
+      "needsNativeReview": false
+    },
+    "q_public_doxxing": {
+      "text": "Is your phone number, home address, or workplace searchable publicly or posted in online groups?",
+      "needsNativeReview": false
+    },
+    "q_safety_threat": {
+      "text": "Do you feel your physical safety is at immediate risk if you change account access right now?",
+      "needsNativeReview": false
+    },
+    "q_shared_passwords": {
+      "text": "Does the other person know or have access to any of your passwords, PINs, or recovery emails?",
+      "needsNativeReview": false
+    },
+    "q_spyware_signs": {
+      "text": "Have you noticed unfamiliar apps, unexplained battery drain, or settings changed without your action?",
+      "needsNativeReview": false
+    },
+    "q_two_factor_missing": {
+      "text": "Are any of your main accounts (Telegram, email, social media) missing two-step verification?",
+      "needsNativeReview": false
+    },
+    "q_unknown_logins": {
+      "text": "Do you see unfamiliar devices, active sessions, or login alerts on your accounts (Telegram, Google, Facebook)?",
+      "needsNativeReview": false
+    },
+    "safe_order_warning": {
+      "text": "SAFE ORDER WARNING: Do not change passwords, turn off location sharing, or log out unknown sessions from a device the abuser may still monitor. Use a safe, unmonitored device first, secure your primary recovery email/phone, and plan your physical safety before locking them out—sudden changes can alert the abuser.",
+      "needsNativeReview": false
+    }
+  },
+  "summary": {
+    "amounts": {
+      "text": "Amount mentioned: $amounts.",
+      "needsNativeReview": false
+    },
+    "code.BENIGN_BANTER": {
+      "text": "It contains joking language.",
+      "needsNativeReview": false
+    },
+    "code.BENIGN_QUOTE": {
+      "text": "It quotes or reports someone else's words.",
+      "needsNativeReview": false
+    },
+    "code.DOXXING_REVEAL": {
+      "text": "It threatens to reveal your personal details.",
+      "needsNativeReview": false
+    },
+    "code.IMPERSONATION_CLAIM": {
+      "text": "It says someone is pretending to be you online.",
+      "needsNativeReview": false
+    },
+    "code.INSULT_GENDERED": {
+      "text": "It contains insults aimed at you as a woman.",
+      "needsNativeReview": false
+    },
+    "code.KNOWS_LOCATION": {
+      "text": "It claims to know where you are.",
+      "needsNativeReview": false
+    },
+    "code.KNOWS_ROUTINE": {
+      "text": "It claims to know your daily routine.",
+      "needsNativeReview": false
+    },
+    "code.PAYMENT_DEMAND": {
+      "text": "It asks for money.",
+      "needsNativeReview": false
+    },
+    "code.PHOTO_EXPOSURE_THREAT": {
+      "text": "It threatens to share private images.",
+      "needsNativeReview": false
+    },
+    "code.REPEATED_CONTACT": {
+      "text": "It demands that you respond.",
+      "needsNativeReview": false
+    },
+    "code.SELF_HARM_SIGNAL": {
+      "text": "It mentions self-harm or wishing someone dead.",
+      "needsNativeReview": false
+    },
+    "code.SEXUAL_COERCION": {
+      "text": "It pressures you into sexual acts or images.",
+      "needsNativeReview": false
+    },
+    "code.SEXUAL_HARASSMENT": {
+      "text": "It contains unwanted sexual comments.",
+      "needsNativeReview": false
+    },
+    "code.STALKING_SIGNAL": {
+      "text": "It suggests you are being watched or followed.",
+      "needsNativeReview": false
+    },
+    "code.TIME_PRESSURE": {
+      "text": "It tries to rush you.",
+      "needsNativeReview": false
+    },
+    "code.VIOLENCE_THREAT": {
+      "text": "It contains a threat of physical harm.",
+      "needsNativeReview": false
+    },
+    "code.WEAPON_MENTION": {
+      "text": "It mentions a weapon.",
+      "needsNativeReview": false
+    },
+    "deadlines": {
+      "text": "It sets a time limit: $deadlines.",
+      "needsNativeReview": false
+    },
+    "extract_notice": {
+      "text": "These are suggestions found in the message. Check and edit them before saving.",
+      "needsNativeReview": false
+    },
+    "intro": {
+      "text": "Neutral summary (the original message stays hidden):",
+      "needsNativeReview": false
+    },
+    "none": {
+      "text": "We did not find threats or abuse patterns in this message.",
+      "needsNativeReview": false
+    },
+    "pileon": {
+      "text": "$total comments, $near_identical near-identical, $threats contain threats.",
+      "needsNativeReview": false
+    },
+    "quote": {
+      "text": "It looks like a forwarded or quoted message.",
+      "needsNativeReview": false
+    }
+  },
+  "takedown": {
+    "facebook_category": {
+      "text": "Non-Consensual Intimate Images / Harassment (TODO: verify)",
+      "needsNativeReview": false
+    },
+    "instagram_category": {
+      "text": "Nudity or sexual activity / Sharing private images (TODO: verify)",
+      "needsNativeReview": false
+    },
+    "pack_body": {
+      "text": "Platform: $platform\nReport category: $report_category\nURLs: $urls\nAccount handles: $account_handles\nDate first seen: $date_first_seen\nSummary: $neutral_summary\nEvidence references: $evidence_refs\nLanguage: $language\nNote: Prepared by the survivor; nothing is submitted automatically.",
+      "needsNativeReview": false
+    },
+    "telegram_category": {
+      "text": "Abuse / Non-consensual private content (TODO: verify)",
+      "needsNativeReview": false
+    },
+    "tiktok_category": {
+      "text": "Harassment and Bullying / Non-consensual intimate content (TODO: verify)",
+      "needsNativeReview": false
+    },
+    "youtube_category": {
+      "text": "Harassment or Privacy Violation (TODO: verify)",
+      "needsNativeReview": false
+    }
+  },
+  "telegram": {
+    "bad_code": {
+      "text": "This link code is invalid or expired. Generate a new code in your Zagol dashboard.",
+      "needsNativeReview": false
+    },
+    "deleted_all": {
+      "text": "Your Telegram link and stored vault data have been deleted.",
+      "needsNativeReview": false
+    },
+    "e2ee_notice": {
+      "text": "Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images.",
+      "needsNativeReview": false
+    },
+    "forward_sealed": {
+      "text": "Severity: $severity ($confidence_pct%)\n$why_flagged\n$guidance\nSealed to your vault (seq #$seq).\n\n$disclaimer\n$helplines\n\n$e2ee_notice",
+      "needsNativeReview": false
+    },
+    "group_admin_only": {
+      "text": "Link your Zagol account first to configure group protection.",
+      "needsNativeReview": false
+    },
+    "group_flagged": {
+      "text": "Flagged message (severity: $severity). Mode: review before delete. Admins have been notified.",
+      "needsNativeReview": false
+    },
+    "group_protected": {
+      "text": "Group protection enabled (sensitivity: $sensitivity, mode: $mode). Default: flag and notify admins, review before delete.",
+      "needsNativeReview": false
+    },
+    "keybag_missing": {
+      "text": "Please set up your vault key in the Zagol app first so forwarded messages can be sealed to your public key.",
+      "needsNativeReview": false
+    },
+    "lang_invalid": {
+      "text": "Supported languages: en, am, om, ti.",
+      "needsNativeReview": false
+    },
+    "lang_updated": {
+      "text": "Language updated to $lang_code.",
+      "needsNativeReview": false
+    },
+    "linked": {
+      "text": "Your Telegram account is now linked to Zagol. Forward messages here to check and seal them safely. Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images.",
+      "needsNativeReview": false
+    },
+    "not_linked": {
+      "text": "Your Telegram account is not linked yet. Open your Zagol dashboard to generate a link code, then send /start <code>.",
+      "needsNativeReview": false
+    },
+    "unlinked": {
+      "text": "Your Telegram account has been unlinked. Your sealed vault items remain safe in your account.",
+      "needsNativeReview": false
+    },
+    "welcome": {
+      "text": "Welcome to Zagol. Generate a one-time link code in your dashboard and send /start <code> to connect. Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images.",
+      "needsNativeReview": false
+    }
+  },
+  "verification": {
+    "consent_retention": {
+      "text": "For ID + selfie checks, images are encrypted in an isolated store and deleted automatically as soon as a decision is made (default within $hours hours, and never kept longer than 7 days). Only the verification result, date and reviewer record are kept.",
+      "needsNativeReview": false
+    },
+    "consent_what_collected": {
+      "text": "To verify access to the community (Tier 2), you can choose one of three paths: (a) a one-time QR token issued in person by a partner organisation, (b) vouching by two already-verified community members, or (c) an ID photo plus a live selfie check. Safety tools (detector, vault, Photo Shield, Code Red, assistant, Trusted Circle, advocate sharing) never require Tier 2.",
+      "needsNativeReview": false
+    },
+    "consent_why": {
+      "text": "Tier 2 verification exists only to keep the community space safe for women and girls. Your real name is never shown to other members.",
+      "needsNativeReview": false
+    },
+    "gender_policy": {
+      "text": "Only the sex field printed on your ID is checked. Zagol never infers gender from facial features.",
+      "needsNativeReview": false
+    },
+    "liveness_prompt": {
+      "text": "Please take a live selfie now while performing this action: $action. Pre-recorded photos or videos are rejected.",
+      "needsNativeReview": false
+    },
+    "minor_guidance": {
+      "text": "If you are under 18, Zagol never stores or processes your photo. Please verify through a partner organisation, school or guardian using a one-time QR token.",
+      "needsNativeReview": false
+    },
+    "retry.admin_rejected": {
+      "text": "Your verification request was not approved. Please check the reason and retry with a clear live selfie and ID, or visit a partner organisation for a one-time QR token.",
+      "needsNativeReview": false
+    },
+    "retry.liveness_failed": {
+      "text": "The live selfie check did not pass. Please retry using your live camera and perform the requested action without using a pre-recorded photo or video.",
+      "needsNativeReview": false
+    },
+    "retry.low_match_score": {
+      "text": "The selfie did not match the ID photo closely enough. Please retry in bright, even lighting with your full face and ID card clearly visible.",
+      "needsNativeReview": false
+    },
+    "retry.minor_use_partner_path": {
+      "text": "You appear to be under 18. For your safety, Zagol does not process photos of minors. No image was stored. Please use the guardian or school pathway through a partner organisation (one-time QR token).",
+      "needsNativeReview": false
+    },
+    "retry.prerecorded_selfie_rejected": {
+      "text": "Pre-recorded or gallery selfies cannot be accepted. Please take a live selfie with your camera while performing the requested action.",
+      "needsNativeReview": false
+    },
+    "retry.revoked": {
+      "text": "Your Tier 2 verification was revoked following a review. Please contact a partner organisation if you have questions.",
+      "needsNativeReview": false
+    },
+    "retry.sex_field_not_female": {
+      "text": "The sex field on the submitted ID is not listed as female. If you believe this is an error, please verify in person through a partner organisation.",
+      "needsNativeReview": false
+    },
+    "retry.unclear_photo": {
+      "text": "The photo or ID details could not be verified clearly. Please retry with a sharp, glare-free photo of your ID and a fresh live selfie.",
+      "needsNativeReview": false
+    },
+    "retry.verification_expired": {
+      "text": "Your verification request expired before review was completed and all images were deleted. Please start a new verification request when ready.",
+      "needsNativeReview": false
+    },
+    "simulated_notice": {
+      "text": "Demo mode: verification is running with SimulatedProvider against synthetic test fixtures only. No real IDs are processed.",
+      "needsNativeReview": false
+    },
+    "status.approved": {
+      "text": "Your account is verified (Tier 2). You now have access to community features.",
+      "needsNativeReview": false
+    },
+    "status.in_review": {
+      "text": "Your verification check needs a quick human review. Your images are stored in an isolated encrypted bucket and will be deleted as soon as a reviewer decides (at most $hours hours).",
+      "needsNativeReview": false
+    },
+    "status.pending_vouch": {
+      "text": "Share your vouch code with two verified community members. Received $received of $required vouches.",
+      "needsNativeReview": false
+    }
+  }
+}

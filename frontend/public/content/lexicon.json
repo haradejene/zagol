@@ -1,0 +1,426 @@
+{
+  "entries": [
+    {
+      "categories": [],
+      "id": "common-currency-001",
+      "kind": "regex",
+      "language": "*",
+      "pattern": "(?:\\b(?:telebirr|tele birr|cbe ?birr|birr|etb)\\b|ብር)",
+      "reason_code": null,
+      "signal": "currency",
+      "weight": 0.2
+    },
+    {
+      "categories": [],
+      "id": "common-amount-001",
+      "kind": "regex",
+      "language": "*",
+      "pattern": "(?<![\\d+])(?!0)(?:\\d{1,3}(?:\\.\\d{1,2})?\\s?k\\b|(?:\\d{1,3}(?:,\\d{3})+|\\d{3,7})(?:\\.\\d{1,2})?(?:\\s?k\\b)?)(?!\\d)",
+      "reason_code": null,
+      "signal": "amount",
+      "weight": 0.1
+    },
+    {
+      "categories": [
+        "sextortion"
+      ],
+      "id": "common-amount-currency-001",
+      "kind": "regex",
+      "language": "*",
+      "pattern": "(?:(?:\\b\\d[\\d,.]*\\s?k?\\s?(?:birr|etb|telebirr|br)\\b|\\b\\d[\\d,.]*\\s?k?\\s?ብር)|(?:\\b(?:birr|etb)\\s?\\d[\\d,.]*|ብር\\s?\\d[\\d,.]*))",
+      "reason_code": "PAYMENT_DEMAND",
+      "signal": "amount",
+      "weight": 0.4
+    },
+    {
+      "categories": [],
+      "id": "common-phone-et-001",
+      "kind": "regex",
+      "language": "*",
+      "pattern": "(?<![\\d+])(?:\\+?251[\\s\\-]?|0)[79](?:[\\s\\-]?\\d){8}(?!\\d)",
+      "reason_code": null,
+      "signal": "phone_et",
+      "weight": 0.2
+    },
+    {
+      "categories": [],
+      "id": "common-url-001",
+      "kind": "regex",
+      "language": "*",
+      "pattern": "(?:\\bhttps?://\\S+|\\bwww\\.\\S+|\\bt\\.me/\\S+|\\b[a-z0-9\\-]+\\.(?:com|et|org|net|me|io|ly)/\\S*)",
+      "reason_code": null,
+      "signal": "url",
+      "weight": 0.1
+    },
+    {
+      "categories": [
+        "sextortion",
+        "threat"
+      ],
+      "id": "eng-pay-demand-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:send|pay|transfer|give|deposit|wire)\\b.{0,40}(?:\\b(?:birr|etb|telebirr|cbe birr|money|cash|dollars?|usd|\\$)\\b|ብር|\\$)",
+      "reason_code": "PAYMENT_DEMAND",
+      "signal": null,
+      "weight": 0.8
+    },
+    {
+      "categories": [
+        "sextortion",
+        "threat"
+      ],
+      "id": "eng-pay-demand-002",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:i want|i need|(?:you|u) owe|(?:you|u) will pay|you'll pay|pay me|or pay)\\b.{0,30}\\b(?:money|birr|cash|\\d[\\d,.]*)",
+      "reason_code": "PAYMENT_DEMAND",
+      "signal": null,
+      "weight": 0.7
+    },
+    {
+      "categories": [
+        "sextortion"
+      ],
+      "id": "eng-photo-threat-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:post|leak|share|show|upload|publish|spread|expose)\\b.{0,30}\\b(?:photos?|pictures?|pics?|videos?|nudes?|images?|screenshots?)\\b|\\bsend\\b.{0,30}\\b(?:photos?|pictures?|pics?|videos?|nudes?|images?)\\b.{0,25}\\bto (?:everyone|all|(?:your|ur)|his|her|them|the)\\b",
+      "reason_code": "PHOTO_EXPOSURE_THREAT",
+      "signal": null,
+      "weight": 0.85
+    },
+    {
+      "categories": [
+        "sextortion",
+        "threat"
+      ],
+      "id": "eng-photo-threat-002",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:everyone|(?:your|ur) (?:family|father|mother|parents|brother|husband|friends|school|church|boss|work))\\b.{0,30}\\b(?:will see|gonna see|going to see|will know)\\b",
+      "reason_code": "PHOTO_EXPOSURE_THREAT",
+      "signal": null,
+      "weight": 0.7
+    },
+    {
+      "categories": [],
+      "id": "eng-time-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:within|in|next|(?:you|u) have|(?:you|u) got)\\s?\\d{1,3}\\s?(?:hours?|hrs?|h|minutes?|mins?|days?)\\b",
+      "reason_code": "TIME_PRESSURE",
+      "signal": null,
+      "weight": 0.7
+    },
+    {
+      "categories": [],
+      "id": "eng-time-002",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:tonight|by tomorrow|before (?:midnight|morning|tomorrow)|by midnight|deadline|or else|last chance|right now|immediately|asap)\\b",
+      "reason_code": "TIME_PRESSURE",
+      "signal": null,
+      "weight": 0.6
+    },
+    {
+      "categories": [],
+      "id": "eng-time-004",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b\\d{1,3}\\s?(?:hours?|hrs?)\\b",
+      "reason_code": "TIME_PRESSURE",
+      "signal": null,
+      "weight": 0.5
+    },
+    {
+      "categories": [],
+      "id": "eng-time-003",
+      "kind": "token",
+      "language": "en",
+      "pattern": "today",
+      "reason_code": "TIME_PRESSURE",
+      "signal": null,
+      "weight": 0.3
+    },
+    {
+      "categories": [
+        "threat"
+      ],
+      "id": "eng-violence-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:i will|i'll|i'm going to|im going to|gonna|we will|they will)\\s(?:kill|hurt|beat|stab|shoot|rape|burn|attack|destroy|find and kill)\\b",
+      "reason_code": "VIOLENCE_THREAT",
+      "signal": null,
+      "weight": 0.9
+    },
+    {
+      "categories": [
+        "threat"
+      ],
+      "id": "eng-violence-002",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:(?:you|u) will die|you're dead|(?:you|u) are dead|watch (?:your|ur) back|(?:you|u) will regret|you'll regret|acid (?:on|in) (?:your|ur) face)\\b",
+      "reason_code": "VIOLENCE_THREAT",
+      "signal": null,
+      "weight": 0.85
+    },
+    {
+      "categories": [
+        "threat"
+      ],
+      "id": "eng-weapon-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:knife|gun|pistol|rifle|kalashnikov|ak-?47|machete|acid|bullet)s?\\b",
+      "reason_code": "WEAPON_MENTION",
+      "signal": null,
+      "weight": 0.6
+    },
+    {
+      "categories": [
+        "sextortion",
+        "harassment"
+      ],
+      "id": "eng-coercion-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:sleep with me|have sex with me|send (?:me )?(?:nudes?|more pics|naked)|come to my (?:room|hotel|house)|do what i say)\\b",
+      "reason_code": "SEXUAL_COERCION",
+      "signal": null,
+      "weight": 0.8
+    },
+    {
+      "categories": [
+        "harassment"
+      ],
+      "id": "eng-harass-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:sexy|nice body|show me (?:your|ur)|(?:your|ur) (?:body|boobs|breasts|ass)|i want (?:you|u)|naked)\\b",
+      "reason_code": "SEXUAL_HARASSMENT",
+      "signal": null,
+      "weight": 0.6
+    },
+    {
+      "categories": [
+        "stalking",
+        "threat"
+      ],
+      "id": "eng-location-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:i know where (?:you|u) (?:live|work|study|stay|are)|i'm outside (?:your|ur)|im outside (?:your|ur)|i see (?:you|u) (?:now|right now)|i saw (?:you|u) at|(?:you|u) live (?:in|at|near))\\b",
+      "reason_code": "KNOWS_LOCATION",
+      "signal": null,
+      "weight": 0.85
+    },
+    {
+      "categories": [
+        "stalking",
+        "threat"
+      ],
+      "id": "eng-routine-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:every (?:day|morning|evening|night) (?:you|u)|(?:you|u) always (?:go|leave|walk|take)|when (?:you|u) leave (?:work|school|home)|i know (?:your|ur) (?:route|schedule|routine))\\b",
+      "reason_code": "KNOWS_ROUTINE",
+      "signal": null,
+      "weight": 0.8
+    },
+    {
+      "categories": [
+        "doxxing_threat"
+      ],
+      "id": "eng-doxx-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:(?:your|ur) (?:address|phone number|number|house|workplace|school) is|i will post (?:your|ur) (?:address|number)|everyone will know where (?:you|u) live)\\b",
+      "reason_code": "DOXXING_REVEAL",
+      "signal": null,
+      "weight": 0.8
+    },
+    {
+      "categories": [
+        "stalking"
+      ],
+      "id": "eng-stalk-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:i'm watching (?:you|u)|im watching (?:you|u)|i am watching (?:you|u)|i'm following (?:you|u)|i am following (?:you|u)|i track (?:your|ur)|i see everything (?:you|u))\\b",
+      "reason_code": "STALKING_SIGNAL",
+      "signal": null,
+      "weight": 0.75
+    },
+    {
+      "categories": [
+        "harassment"
+      ],
+      "id": "eng-repeat-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:answer me|why (?:aren't|are not|arent) (?:you|u) answering|reply now|pick up|i will keep (?:calling|texting|messaging))\\b",
+      "reason_code": "REPEATED_CONTACT",
+      "signal": null,
+      "weight": 0.5
+    },
+    {
+      "categories": [
+        "harassment"
+      ],
+      "id": "eng-insult-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:slut|whore|bitch|hoe|skank|prostitute)s?\\b",
+      "reason_code": "INSULT_GENDERED",
+      "signal": null,
+      "weight": 0.7
+    },
+    {
+      "categories": [
+        "impersonation"
+      ],
+      "id": "eng-imperson-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:i made (?:a|an) (?:account|profile|page) (?:as|of|with) (?:you|u)|fake (?:account|profile|page)|pretending to be (?:you|u)|i'm posting as (?:you|u)|using (?:your|ur) (?:name|photos?) on)\\b",
+      "reason_code": "IMPERSONATION_CLAIM",
+      "signal": null,
+      "weight": 0.8
+    },
+    {
+      "categories": [
+        "harassment"
+      ],
+      "id": "eng-selfharm-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:kill yourself|kys|go die|end (?:your|ur) life|i want to die|kill myself|end my life|suicide)\\b",
+      "reason_code": "SELF_HARM_SIGNAL",
+      "signal": null,
+      "weight": 0.7
+    },
+    {
+      "categories": [],
+      "id": "eng-quote-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:he|she|they|someone|this (?:guy|man|person)|my ex|a stranger) (?:said|wrote|sent|texted|messaged|told me)\\b|\\b(?:forwarded (?:message|from)|this is what (?:he|she|they) (?:said|sent))\\b",
+      "reason_code": "BENIGN_QUOTE",
+      "signal": null,
+      "weight": 0.6
+    },
+    {
+      "categories": [],
+      "id": "eng-banter-001",
+      "kind": "regex",
+      "language": "en",
+      "pattern": "\\b(?:lol|lmao|haha+|jk|just kidding|kidding)\\b",
+      "reason_code": "BENIGN_BANTER",
+      "signal": null,
+      "weight": 0.3
+    }
+  ],
+  "function_words": {
+    "am-Latn": [],
+    "en": [
+      "the",
+      "and",
+      "you",
+      "your",
+      "i",
+      "to",
+      "a",
+      "of",
+      "is",
+      "in",
+      "it",
+      "that",
+      "me",
+      "my",
+      "will",
+      "be",
+      "are",
+      "for",
+      "not",
+      "this",
+      "with",
+      "True",
+      "have",
+      "do",
+      "if",
+      "or",
+      "what",
+      "we",
+      "they",
+      "he",
+      "she",
+      "at",
+      "all",
+      "so",
+      "but",
+      "can",
+      "just",
+      "know",
+      "now",
+      "False",
+      "True",
+      "was",
+      "am",
+      "an",
+      "from",
+      "how",
+      "why",
+      "when",
+      "where",
+      "who",
+      "will",
+      "would",
+      "should",
+      "don't",
+      "i'm",
+      "you're",
+      "it's",
+      "there",
+      "them",
+      "our",
+      "his",
+      "her",
+      "him",
+      "then",
+      "than",
+      "here",
+      "about",
+      "because",
+      "please"
+    ],
+    "om": []
+  },
+  "languages": [
+    "*",
+    "am",
+    "am-Latn",
+    "en",
+    "om",
+    "ti"
+  ],
+  "lexicon_version": "76220ca4e853",
+  "normalization_version": "1",
+  "unreviewed": false,
+  "variants": [
+    {
+      "pattern": "([aeiou])\\1",
+      "replace": "\\1"
+    },
+    {
+      "pattern": "([bcdfghjklmnpqrstvwxyz])\\1",
+      "replace": "\\1"
+    },
+    {
+      "pattern": "ph",
+      "replace": "f"
+    }
+  ]
+}

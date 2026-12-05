@@ -1,0 +1,39 @@
+[
+  {
+    "id": "gbv-helpline-7711",
+    "name": "GBV helpline",
+    "kind": "helpline",
+    "contact": "7711",
+    "tel": "7711",
+    "languages": [
+      "am"
+    ],
+    "verified": false,
+    "source": "Hackathon brief (CLAUDE.md). TODO: verify hours, languages and coverage"
+  },
+  {
+    "id": "police-991",
+    "name": "Police emergency",
+    "kind": "police",
+    "contact": "991",
+    "tel": "991",
+    "languages": [
+      "am"
+    ],
+    "verified": false,
+    "source": "Hackathon brief (CLAUDE.md). TODO: verify cybercrime referral route"
+  },
+  {
+    "id": "ewla",
+    "name": "EWLA (Ethiopian Women Lawyers Association)",
+    "kind": "legal_aid",
+    "contact": "+251 11 550 8394",
+    "tel": "+251115508394",
+    "languages": [
+      "am",
+      "en"
+    ],
+    "verified": false,
+    "source": "Hackathon brief (CLAUDE.md). TODO: verify intake process and languages"
+  }
+]
