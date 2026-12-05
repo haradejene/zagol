@@ -1,0 +1,167 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["Backend/**", ".github/workflows/backend.yml", ".pre-commit-config.yaml"]
+  pull_request:
+    paths: ["Backend/**", ".github/workflows/backend.yml", ".pre-commit-config.yaml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Backend
+
+env:
+  UV_VERSION: "0.13.12"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    name: lint + mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: Backend/uv.lock
+      - run: uv sync --frozen
+      - run: make lint
+
+  test:
+    name: tests (unit + integration)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg16
+        env:
+          POSTGRES_USER: zagol
+          POSTGRES_PASSWORD: zagol-ci
+          POSTGRES_DB: zagol
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U zagol -d zagol" --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      APP_ENV: test
+      RUN_INTEGRATION: "1"
+      DATABASE_URL: postgresql+asyncpg://zagol:zagol-ci@localhost:5432/zagol
+      REDIS_URL: redis://localhost:6379/0
+      S3_ENDPOINT: http://localhost:9000
+      S3_ACCESS_KEY: zagol-ci
+      S3_SECRET_KEY: zagol-ci-secret-key
+    steps:
+      - uses: actions/checkout@v5
+      # MinIO needs a `server` command, which GitHub service containers cannot pass; start it directly.
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER=zagol-ci -e MINIO_ROOT_PASSWORD=zagol-ci-secret-key \
+            cgr.dev/chainguard/minio:latest server /data
+      - name: Install PDF rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \
+            fonts-noto-core fontconfig
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: Backend/uv.lock
+      - run: uv sync --frozen --group train  # S8: Stage-1 training test
+      - name: Init storage buckets
+        run: uv run python -m scripts.init_storage
+      - name: Migrations
+        run: uv run alembic upgrade head
+      - name: Tests
+        run: uv run pytest
+      - name: Performance smoke
+        run: make performance
+      - name: Privacy canary
+        run: make canary
+      - name: Retain performance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-performance-smoke
+          path: Backend/reports/security/performance-smoke.xml
+          if-no-files-found: warn
+
+  eval:
+    name: AI evaluation gates
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg16
+        env:
+          POSTGRES_USER: zagol
+          POSTGRES_PASSWORD: zagol-ci
+          POSTGRES_DB: zagol
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U zagol -d zagol" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+asyncpg://zagol:zagol-ci@localhost:5432/zagol
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: Backend/uv.lock
+      - run: uv sync --frozen --group train
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+      - name: Run evaluation and red-team suites
+        run: make eval EVAL_REGISTER_MODEL=1
+      - name: Retain evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-evaluation-reports
+          path: Backend/reports/eval/*
+          if-no-files-found: warn
+
+  security:
+    name: bandit + pip-audit + secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: Backend/uv.lock
+      - run: uv sync --frozen
+      - run: make security
+      - run: make audit
+
+  docker:
+    name: image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --target prod -t zagol-backend:ci .
+      - name: Smoke /healthz
+        run: |
+          docker run -d --name api -p 8000:8000 zagol-backend:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/healthz && exit 0; sleep 1; done
+          docker logs api; exit 1

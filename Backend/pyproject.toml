@@ -1,0 +1,103 @@
+[project]
+name = "zagol-backend"
+version = "0.1.0"
+description = "Zagol backend: safety platform API, AI layer and workers"
+requires-python = ">=3.12,<3.13"
+# Direct dependencies are pinned exactly; uv.lock pins (and hashes) the transitive tree.
+dependencies = [
+    "fastapi==0.165.1",
+    "uvicorn[standard]==0.55.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy[asyncio]==2.1.9",
+    "asyncpg==0.32.0",
+    "psycopg[binary]==3.3.9",  # sync driver for the Postgres object store (storage calls run in threads)
+    "alembic==1.20.1",
+    "pgvector==0.5.1",
+    "redis==5.3.1",                 # capped by arq
+    "arq==0.28.0",
+    "boto3==1.44.18",               # S3 API (MinIO in dev); sync client run in a thread
+    "pynacl==1.6.2",
+    "cryptography==51.0.1",
+    "aiogram==3.34.0",
+    "anthropic==2.17.0",
+    "numpy==2.5.5",
+    "fastembed==0.9.1",             # plan 000 §5: replaces sentence-transformers (no torch)
+    "pytesseract==0.3.13",
+    "pillow==13.0.0",
+    "weasyprint==70.0",
+    "segno==1.6.6",                 # plan 000 §5: QR codes for packs
+    "structlog==26.1.0",
+    "httpx==0.29.0",
+    "pyyaml==6.0.3",                # templates and lexicon are YAML (ARCH §3)
+    "python-multipart==0.0.34",     # FastAPI multipart UploadFile for /detect/screenshot
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "hypothesis==6.170.28",
+    "freezegun==1.5.5",
+    "pypdf==7.2.0",                 # plan 000 §5: PDF text checks in tests
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "boto3-stubs[s3]==1.44.18",
+    "bandit[toml]==1.9.4",
+    "pip-audit==2.10.1",
+    "pre-commit==4.7.0",
+    "types-pyyaml==6.0.12.20261122",
+]
+# Stage-1 training only (plan 000 §5); runtime Stage 1 is numpy over the exported JSON.
+train = [
+    "scikit-learn==1.9.1",
+    "joblib==1.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["app/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF", "PT", "N", "C4", "T20"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["T201"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["arq.*", "pytesseract.*", "weasyprint.*", "fastembed.*", "segno.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs live Postgres, Redis and MinIO (docker compose or CI services)",
+    "privacy: privacy canary suite (make canary)",
+    "performance: latency smoke checks against documented NFR limits",
+]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+# ---------------------------------------------------------------- bandit
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

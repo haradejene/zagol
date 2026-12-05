@@ -1,0 +1,160 @@
+# Zagol backend stack. Profiles:
+#   dev  : api + worker from the `dev` image target, code bind-mounted, uvicorn --reload
+#   prod : api + worker from the `prod` image target, read-only root fs, no source mounts
+# Infra (postgres+pgvector, redis, minio) has no profile and starts with either.
+# Host ports bind to 127.0.0.1 only. Images are pinned by digest.
+
+name: zagol
+
+x-app-env: &app-env
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    APP_ENV: dev
+    DATABASE_URL: postgresql+asyncpg://zagol:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/zagol
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT: http://minio:9000
+    S3_ACCESS_KEY: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+    S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+
+x-prod-env: &prod-env
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    APP_ENV: prod
+    SECRET_KEY: ${SECRET_KEY:?Set a production SECRET_KEY}
+    HMAC_PEPPER: ${HMAC_PEPPER:?Set a production HMAC_PEPPER}
+    DATABASE_URL: postgresql+asyncpg://zagol:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/zagol
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT: http://minio:9000
+    S3_ACCESS_KEY: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+    S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    SERVER_SIGNING_KEY_PATH: /run/secrets/server_signing_key
+
+x-app-deps: &app-deps
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    storage-init: { condition: service_completed_successfully }
+
+x-dev-mounts: &dev-mounts
+  volumes:
+    - ./app:/app/app
+    - ./scripts:/app/scripts
+    - ./tests:/app/tests
+    - ./data:/app/data
+    - ./docs:/app/docs
+
+x-prod-hardening: &prod-hardening
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  restart: unless-stopped
+
+services:
+  # ---------------------------------------------------------------- infra
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_USER: zagol
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: zagol
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zagol -d zagol"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # No persistence: Redis holds counters and job ids only, never content.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # MinIO no longer publishes community images on Docker Hub/Quay; Chainguard builds it from source.
+  minio:
+    image: cgr.dev/chainguard/minio@sha256:33c0bd052ced5ed23feb802e08c43dc241129ceeccec4182be87fdfb7cccfcf7
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+      MINIO_BROWSER_REDIRECT: "false"
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: [miniodata:/data]
+
+  # Creates buckets + ID-image lifecycle rule (waits for MinIO; the image has no shell for a healthcheck).
+  storage-init:
+    build: { context: ., target: prod }
+    image: zagol-backend:prod
+    <<: *app-env
+    command: ["python", "-m", "scripts.init_storage"]
+    depends_on: [minio]
+    restart: "no"
+
+  # ---------------------------------------------------------------- dev profile
+  api:
+    profiles: [dev]
+    build: { context: ., target: dev }
+    image: zagol-backend:dev
+    <<: [*app-env, *app-deps, *dev-mounts]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--reload", "--reload-dir", "app", "--no-access-log", "--no-server-header",
+              "--no-proxy-headers"]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    healthcheck: &api-health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    profiles: [dev]
+    build: { context: ., target: dev }
+    image: zagol-backend:dev
+    <<: [*app-env, *app-deps, *dev-mounts]
+    command: ["arq", "app.workers.main.WorkerSettings"]
+    depends_on:
+      api: { condition: service_started }
+      redis: { condition: service_healthy }
+    healthcheck: &worker-health
+      test: ["CMD", "arq", "--check", "app.workers.main.WorkerSettings"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  # ---------------------------------------------------------------- prod profile
+  api-prod:
+    profiles: [prod]
+    build: { context: ., target: prod }
+    image: zagol-backend:prod
+    <<: [*prod-env, *app-deps, *prod-hardening]
+    secrets: [server_signing_key]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    healthcheck: *api-health
+
+  worker-prod:
+    profiles: [prod]
+    build: { context: ., target: prod }
+    image: zagol-backend:prod
+    <<: [*prod-env, *app-deps, *prod-hardening]
+    secrets: [server_signing_key]
+    command: ["arq", "app.workers.main.WorkerSettings"]
+    healthcheck: *worker-health
+
+volumes:
+  pgdata:
+  miniodata:
+
+secrets:
+  server_signing_key:
+    file: ${SERVER_SIGNING_KEY_FILE:?Set SERVER_SIGNING_KEY_FILE to the signing key file}

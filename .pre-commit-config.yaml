@@ -1,0 +1,50 @@
+# Repo-root pre-commit (plan 000 decision 13). Backend hooks are scoped to Backend/.
+# Install once: `cd Backend && uv run pre-commit install --config ../.pre-commit-config.yaml`
+# (or `pre-commit install` from the repo root if pre-commit is on PATH).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-toml
+      - id: end-of-file-fixer
+        files: ^Backend/
+      - id: trailing-whitespace
+        files: ^Backend/
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: forbid-new-submodules
+
+  # Hard rule 8: block .env files anywhere except the example.
+  - repo: local
+    hooks:
+      - id: no-dotenv
+        name: never commit .env
+        entry: ".env files must not be committed"
+        language: fail
+        files: (^|/)\.env(\..*)?$
+        exclude: (^|/)\.env\.example$
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check (backend)
+        entry: bash -c 'cd Backend && uv run ruff check --fix .'
+        language: system
+        files: ^Backend/.*\.py$
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format (backend)
+        entry: bash -c 'cd Backend && uv run ruff format .'
+        language: system
+        files: ^Backend/.*\.py$
+        pass_filenames: false
+      - id: mypy
+        name: mypy --strict (backend)
+        entry: bash -c 'cd Backend && uv run mypy'
+        language: system
+        files: ^Backend/app/.*\.py$
+        pass_filenames: false
