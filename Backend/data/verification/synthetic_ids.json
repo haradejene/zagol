@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "_notice": "SYNTHETIC TEST FIXTURES ONLY. No real IDs, no real people. SimulatedProvider reads only these fixtures for demos and tests.",
+  "default_fixture": "synthetic_uncertain_female",
+  "fixtures": {
+    "synthetic_clear_female": {
+      "full_name": "Abebech Synthetic",
+      "date_of_birth": "1998-05-14",
+      "sex": "F",
+      "liveness_passed": true,
+      "is_live": true,
+      "match_score": 0.94,
+      "description": "Synthetic adult female clear match (auto-approves in demo)."
+    },
+    "synthetic_uncertain_female": {
+      "full_name": "Tigist Synthetic",
+      "date_of_birth": "1996-11-02",
+      "sex": "F",
+      "liveness_passed": true,
+      "is_live": true,
+      "match_score": 0.72,
+      "description": "Synthetic adult female uncertain match (routes to admin review queue)."
+    },
+    "synthetic_low_match_female": {
+      "full_name": "Selam Synthetic",
+      "date_of_birth": "1995-03-20",
+      "sex": "F",
+      "liveness_passed": true,
+      "is_live": true,
+      "match_score": 0.30,
+      "description": "Synthetic adult female low match score (auto-rejected with retry guidance)."
+    },
+    "synthetic_male_sex_field": {
+      "full_name": "Dawit Synthetic",
+      "date_of_birth": "1994-01-10",
+      "sex": "M",
+      "liveness_passed": true,
+      "is_live": true,
+      "match_score": 0.95,
+      "description": "Synthetic ID whose OCR sex field is M (rejected; gender is never inferred from a face)."
+    },
+    "synthetic_minor_female": {
+      "full_name": "Hana Minor Synthetic",
+      "date_of_birth": "2012-06-15",
+      "sex": "F",
+      "liveness_passed": true,
+      "is_live": true,
+      "match_score": 0.92,
+      "description": "Synthetic under-18 fixture (images never stored/processed; routed to partner/guardian path)."
+    },
+    "synthetic_prerecorded_selfie": {
+      "full_name": "Mekdes Synthetic",
+      "date_of_birth": "1997-08-22",
+      "sex": "F",
+      "liveness_passed": false,
+      "is_live": false,
+      "match_score": 0.91,
+      "description": "Synthetic pre-recorded selfie replay (rejected by liveness check)."
+    }
+  }
+}

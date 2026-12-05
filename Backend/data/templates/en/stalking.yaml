@@ -1,0 +1,65 @@
+# Stalking Check-up questions and ranked action templates (namespace: stalking, language: en).
+# SRS 4.9 (FR-STK-1..5): <= 12 questions, stateless, no device scanning, safe-order warning.
+
+safe_order_warning:
+  text: "SAFE ORDER WARNING: Do not change passwords, turn off location sharing, or log out unknown sessions from a device the abuser may still monitor. Use a safe, unmonitored device first, secure your primary recovery email/phone, and plan your physical safety before locking them out—sudden changes can alert the abuser."
+  needs_native_review: false
+
+q_unknown_logins:
+  text: "Do you see unfamiliar devices, active sessions, or login alerts on your accounts (Telegram, Google, Facebook)?"
+  needs_native_review: false
+q_shared_passwords:
+  text: "Does the other person know or have access to any of your passwords, PINs, or recovery emails?"
+  needs_native_review: false
+q_device_access:
+  text: "Has the other person had physical access to your phone, SIM card, or laptop recently?"
+  needs_native_review: false
+q_location_sharing:
+  text: "Is location sharing enabled in Google Maps, WhatsApp, Telegram, Find My Device, or family-sharing apps?"
+  needs_native_review: false
+q_knows_private_info:
+  text: "Does the person know where you went, who you spoke with, or private things they should not know?"
+  needs_native_review: false
+q_spyware_signs:
+  text: "Have you noticed unfamiliar apps, unexplained battery drain, or settings changed without your action?"
+  needs_native_review: false
+q_cloud_sync:
+  text: "Are your photos, backups, or messages synced to a cloud account (Google, iCloud) that someone else can sign into?"
+  needs_native_review: false
+q_public_doxxing:
+  text: "Is your phone number, home address, or workplace searchable publicly or posted in online groups?"
+  needs_native_review: false
+q_two_factor_missing:
+  text: "Are any of your main accounts (Telegram, email, social media) missing two-step verification?"
+  needs_native_review: false
+q_safety_threat:
+  text: "Do you feel your physical safety is at immediate risk if you change account access right now?"
+  needs_native_review: false
+
+act_immediate_safety:
+  text: "Pause account changes and contact a trusted person or helpline (7711 / 991) before locking the abuser out."
+  needs_native_review: false
+act_safe_device_first:
+  text: "Use a safe, unmonitored device (trusted friend's phone or partner centre) before changing any passwords."
+  needs_native_review: false
+act_revoke_sessions:
+  text: "Review and terminate unknown active sessions in Telegram (Settings > Devices), Google, and Facebook."
+  needs_native_review: false
+act_change_passwords:
+  text: "Change passwords starting with your primary email and SIM PIN, then social and messaging accounts."
+  needs_native_review: false
+act_enable_2fa:
+  text: "Enable two-step verification (2FA) using an authenticator app or strong PIN on Telegram, email, and social accounts."
+  needs_native_review: false
+act_stop_location:
+  text: "Review and disable live location sharing in Google Maps, WhatsApp, Telegram, and Find My Device."
+  needs_native_review: false
+act_check_cloud_sync:
+  text: "Check Google Photos / iCloud / Drive sharing and remove unfamiliar recovery emails or phone numbers."
+  needs_native_review: false
+act_doxxing_cleanup:
+  text: "Hide your phone number in Telegram privacy settings (Who can see my phone number -> Nobody) and request removal of public posts."
+  needs_native_review: false
+act_device_reset_advice:
+  text: "If you suspect spyware, back up only essential evidence safely and consider a factory reset after consulting a safe advocate."
+  needs_native_review: false

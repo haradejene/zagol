@@ -1,0 +1,2 @@
+# Auth messages (namespace: auth). English source.
+otp_sms: "Your Zagol code is $code. It expires in $minutes minutes. Never share this code."

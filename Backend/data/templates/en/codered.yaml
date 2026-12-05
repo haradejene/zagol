@@ -1,0 +1,21 @@
+# Code Red calm steps (namespace: codered, language: en). SRS FR-RED-2..4.
+
+step_1:
+  text: "You are not to blame. What happened is not your fault."
+  needs_native_review: false
+
+step_2:
+  text: "Do not pay and do not negotiate. Paying a blackmailer almost never stops demands."
+  needs_native_review: false
+
+step_3:
+  text: "Do not delete messages, links, or profiles. Save screenshots, URLs, account handles, and dates in your encrypted vault."
+  needs_native_review: false
+
+step_4:
+  text: "Use Photo Shield / StopNCII (18+) or Take It Down (under 18) to block re-uploads on participating platforms."
+  needs_native_review: false
+
+step_5:
+  text: "Generate your platform takedown packs below and submit them yourself. Zagol never sends reports automatically."
+  needs_native_review: false

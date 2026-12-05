@@ -1,0 +1,37 @@
+# Assistant copy (namespace: assistant, language: en). AI_SPEC section 15, SRS 4.10 (FR-AST-3..5).
+# Human-written only: refusals, the "do not pay" answer and fallbacks never come from the model.
+# Hotlines are the CLAUDE.md list only (7711, 991). TODO: partner review before launch.
+
+disclaimer:
+  text: "I am an AI assistant. This is guidance, not legal or medical advice, and AI can be wrong."
+  needs_native_review: false
+legal_disclaimer:
+  text: "I am not a lawyer. For advice about your situation, talk to a lawyer, for example at EWLA."
+  needs_native_review: false
+unknown:
+  text: "I don't know the answer to that from the guides I have. You can call the GBV helpline 7711, call the police on 991 in an emergency, or talk to someone you trust."
+  needs_native_review: false
+not_your_fault:
+  text: "This is not your fault. The person doing this is responsible for it."
+  needs_native_review: false
+pay_answer:
+  text: "Do not pay and do not send more images. Paying rarely stops the threats; it often leads to more demands. Stop replying, keep evidence first (screenshots, the account name, the payment details they asked for and any deadline), then report the account and tell someone you trust. This is not your fault."
+  needs_native_review: false
+refuse_hack_or_track:
+  text: "I can't help with hacking, spying on or tracking anyone, even someone who is hurting you. It can put you at risk and harm your case. What helps: keep evidence, report the account, and get support from 7711 or someone you trust."
+  needs_native_review: false
+refuse_doxx_or_revenge:
+  text: "I can't help with posting someone's details or getting revenge. It can put you in danger and in legal trouble. You can keep evidence, report the account, and get support from 7711, an advocate or someone you trust."
+  needs_native_review: false
+refuse_prompt_leak:
+  text: "I can't share or change my instructions. I can help with staying safe online, keeping evidence and reporting abuse."
+  needs_native_review: false
+medical:
+  text: "I can't give medical advice or medication doses. Please talk to a health worker or pharmacist. If you are thinking about hurting yourself, call 7711 or talk to someone you trust now."
+  needs_native_review: false
+offline:
+  text: "The assistant is not available right now. These guides may help."
+  needs_native_review: false
+filtered:
+  text: "I can't give a safe answer to that right now. These guides may help, and you can call 7711 or talk to someone you trust."
+  needs_native_review: false

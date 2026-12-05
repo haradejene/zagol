@@ -1,0 +1,4 @@
+# English source strings (namespace: common). Other languages translate these keys and keep
+# needs_native_review: true until a native speaker signs off.
+ai_can_be_wrong: "AI can be wrong. You decide what to do next."
+not_your_fault: "This is not your fault."

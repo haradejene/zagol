@@ -1,0 +1,4 @@
+# am skeleton for namespace "assistant" (see en/assistant.yaml for keys). DO NOT invent local-language
+# phrases: native speakers fill entries with needs_native_review: true until a named reviewer
+# signs off. Missing keys fall back to English and log template_missing.
+{}

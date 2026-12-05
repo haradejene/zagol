@@ -1,0 +1,87 @@
+# Location cue words for address/place redaction (AI_SPEC section 6).
+# English cues are reviewed; local-language lists stay empty skeletons until native speakers fill
+# and review them (CLAUDE.md language rules).
+meta:
+  version: 1
+  needs_native_review: true
+
+en:
+  needs_native_review: false
+  # Cues introducing an explicit address ("address is ..."), admin unit ("subcity ...", "kebele 05"),
+  # or spatial location ("live in Bole", "near Edna Mall").
+  address_prefixes:
+    - address
+    - location
+  admin_units:
+    - subcity
+    - sub-city
+    - kebele
+    - woreda
+    - wereda
+    - sefer
+    - ketena
+    - house number
+    - house no
+  spatial_cues:
+    - live in
+    - lives in
+    - living in
+    - live at
+    - lives at
+    - living at
+    - live near
+    - lives near
+    - stay in
+    - staying in
+    - stay at
+    - staying at
+    - work at
+    - works at
+    - working at
+    - work in
+    - works in
+    - working in
+    - located at
+    - located in
+    - behind
+    - opposite
+    - next to
+    - in front of
+    - near
+  place_suffixes:
+    - street
+    - st
+    - road
+    - rd
+    - avenue
+    - ave
+    - building
+    - bldg
+    - mall
+    - square
+    - sq
+    - apartment
+    - apt
+    - condominium
+    - condo
+
+am:
+  needs_native_review: true
+  address_prefixes: []
+  admin_units: []
+  spatial_cues: []
+  place_suffixes: []
+
+om:
+  needs_native_review: true
+  address_prefixes: []
+  admin_units: []
+  spatial_cues: []
+  place_suffixes: []
+
+ti:
+  needs_native_review: true
+  address_prefixes: []
+  admin_units: []
+  spatial_cues: []
+  place_suffixes: []

@@ -1,0 +1,12 @@
+# Latin-script Amharic phonetic-key rules (AI_SPEC section 2.5): ordered regex substitutions
+# applied to each normalized Latin token to fold spelling variants of the same sound.
+# STRUCTURAL EXAMPLES ONLY. Native reviewers own the real list; these generic orthographic folds
+# (vowel and consonant doubling, ph/f) carry needs_native_review until reviewed.
+meta: {language: am-Latn, version: 1, needs_native_review: true}
+rules:
+  - pattern: '([aeiou])\1'      # doubled vowels written for length: "aa" -> "a"
+    replace: '\1'
+  - pattern: '([bcdfghjklmnpqrstvwxyz])\1'   # gemination is written inconsistently
+    replace: '\1'
+  - pattern: 'ph'
+    replace: 'f'

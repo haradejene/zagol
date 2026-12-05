@@ -1,0 +1,18 @@
+# Photo Shield localized strings (namespace: photo, language: en).
+# SRS 4.8 (FR-HSH-4, FR-HSH-7, FR-HSH-8) & CLAUDE.md rule 10.
+
+honest_limits:
+  text: "Important: Perceptual hash blocking works only on platforms and Telegram groups that participate in hash matching. It cannot force other websites to remove a photo."
+  needs_native_review: false
+
+stopncii_guidance:
+  text: "For adults (18+): You can submit your image hash directly to StopNCII.org from your device without uploading the photo. Participating platforms check uploads against StopNCII hashes."
+  needs_native_review: false
+
+takeitdown_guidance:
+  text: "For anyone under 18: Zagol never processes photos of minors. Use NCMEC Take It Down (takeitdown.ncmec.org) to hash and help remove images, and contact a trusted adult or child-protection service."
+  needs_native_review: false
+
+minor_refusal:
+  text: "Zagol does not store or process hashes for images involving anyone under 18. Please use Take It Down (https://takeitdown.ncmec.org/) and contact 7711 or 991 (TODO: verify) for support."
+  needs_native_review: false

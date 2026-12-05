@@ -1,0 +1,87 @@
+# Advocate sharing and admin portal copy (namespace: advocate, language: en). SRS 4.12, 4.16.
+# Human-written. TODO: partner review of the consent preview before launch (plan 000 G11).
+
+preview_intro:
+  text: "You are about to share this case with $org. Nothing is sent until you press Share."
+  needs_native_review: false
+preview_items:
+  text: "They will see the $count items you selected, with the date, category and severity of each. They will not see anything else in your vault."
+  needs_native_review: false
+preview_anonymous:
+  text: "Anonymous: they see a case code ($code_hint), not your name, phone number or account. Messages in the case thread use the case code only."
+  needs_native_review: false
+preview_identified:
+  text: "Identified: they also see the details you add about yourself, so they can contact you directly."
+  needs_native_review: false
+preview_ai:
+  text: "This organisation may use AI tools to sort and summarise shared cases. For anonymous cases, names and contact details are hidden from the AI first. A person at the organisation makes every decision."
+  needs_native_review: false
+preview_ai_identified:
+  text: "This organisation may use AI tools to sort and summarise shared cases. Because you chose to be identified, the AI may see the names in your evidence; contact details are still hidden. A person at the organisation makes every decision."
+  needs_native_review: false
+preview_referral_on:
+  text: "You allow them to refer your case to a service in their directory. You will see who received it."
+  needs_native_review: false
+preview_referral_off:
+  text: "They will not refer your case to anyone else."
+  needs_native_review: false
+preview_withdraw:
+  text: "You can withdraw the case at any time. They will lose access to what you shared and to the case thread."
+  needs_native_review: false
+preview_no_report:
+  text: "Sharing does not report anything to the police or to any platform."
+  needs_native_review: false
+ai_label:
+  text: "AI suggestion. Review it before acting. AI can be wrong."
+  needs_native_review: false
+ai_degraded:
+  text: "The AI service was not available, so this suggestion uses the case labels only."
+  needs_native_review: false
+draft_label:
+  text: "DRAFT prepared with AI help. Check every point marked [CONFIRM] with her before using it. Nothing has been sent."
+  needs_native_review: false
+translation_label:
+  text: "Machine translation. A fluent speaker should check it before it is relied on."
+  needs_native_review: false
+referral_unverified:
+  text: "Not yet verified by the Zagol team. Confirm the details before referring."
+  needs_native_review: false
+action.contact_survivor_thread:
+  text: "Reply to her in the case thread."
+  needs_native_review: false
+action.safety_check_in:
+  text: "Check whether she is safe now and who she can turn to."
+  needs_native_review: false
+action.preserve_evidence_pack:
+  text: "Help her keep the evidence safe and export an evidence pack."
+  needs_native_review: false
+action.platform_report_support:
+  text: "Help her report the content or account to the platform."
+  needs_native_review: false
+action.hash_block_images:
+  text: "Help her block private images from being shared (Photo Shield)."
+  needs_native_review: false
+action.legal_aid_referral:
+  text: "Discuss a referral to legal aid, with her consent."
+  needs_native_review: false
+action.police_report_support:
+  text: "Discuss whether she wants to report to the police, and support her if she does."
+  needs_native_review: false
+action.counselling_referral:
+  text: "Offer emotional support or counselling options."
+  needs_native_review: false
+action.urgent_danger_follow_up:
+  text: "Follow up urgently: there may be a risk to her safety."
+  needs_native_review: false
+plan.free:
+  text: "Free: case inbox, case view, status, notes, thread and referrals."
+  needs_native_review: false
+plan.pro:
+  text: "Pro: adds AI triage, summaries, next-step suggestions, report drafts and translation."
+  needs_native_review: false
+plan.insights:
+  text: "Insights: adds dashboards."
+  needs_native_review: false
+plan.enterprise:
+  text: "Enterprise: Pro and Insights together."
+  needs_native_review: false

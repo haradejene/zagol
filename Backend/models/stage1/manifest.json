@@ -1,0 +1,59 @@
+{
+  "analyzer": "char_wb_v1",
+  "classes": [
+    "sextortion",
+    "threat",
+    "harassment",
+    "doxxing_threat",
+    "stalking",
+    "impersonation"
+  ],
+  "created_at": "2026-12-04T10:18:18+00:00",
+  "files": {
+    "calibration.json": {
+      "sha256": "62e55e6648a5d39e9e2f55ba541f52c7787137e98599a9ddcc97e2532820fdb6",
+      "size": 185
+    },
+    "coef.json": {
+      "sha256": "b563e945bcd758fa1989025f1fbb85780fc7c048b8b2710a197613d0cd8f2be1",
+      "size": 32183
+    },
+    "golden_vectors.json": {
+      "sha256": "bd3fad478a0c2215af68df62f4a0f9697825e02e2bf3d9a46852a0164ed87b04",
+      "size": 21868
+    },
+    "idf.json": {
+      "sha256": "ca5312d423d73da0e11c4ef20aab797c4b65f7dcb4a773694c97a17bccc9faae",
+      "size": 33980
+    },
+    "intercept.json": {
+      "sha256": "9960419f99266b266a763e21a93dfa0038bdedefb17dfb7b93d8746b4558731f",
+      "size": 75
+    },
+    "vocab.json": {
+      "sha256": "da11783ec0cd6e0b4d69159a8c55090ea251e9d1897d3b3510156da0cced3e55",
+      "size": 26437
+    }
+  },
+  "lexicon_version": "76220ca4e853",
+  "name": "zagol-stage1",
+  "ngram_range": [
+    2,
+    5
+  ],
+  "normalization_version": "1",
+  "sha256": "4dff50068dc5259750e2f81b56681f16790eed7a99d49df7b966b09cf7048bd2",
+  "size": 114728,
+  "training_data": {
+    "draft": true,
+    "rows": 1191,
+    "sha": "ae1b1867c120",
+    "source": "synthetic",
+    "splits": {
+      "test": 158,
+      "train": 866,
+      "val": 167
+    }
+  },
+  "version": "s1-20261204-101811"
+}

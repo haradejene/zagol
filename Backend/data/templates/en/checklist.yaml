@@ -1,0 +1,37 @@
+# Evidence checklist (namespace: checklist, language: en). FR-EVD-10: what to capture for each abuse
+# type. Aligned with data/kb/evidence-capture.md. Practical capture steps only: no legal claims, no
+# platform report categories, never advice to pay or to contact the sender.
+# TODO: verify with partner organisation before launch. Other languages fall back to English until
+# native speakers add them (needs_native_review: true).
+
+title:
+  text: "What to save"
+  needs_native_review: false
+intro:
+  text: "Save these before you block or delete anything. Tick them off as you go; the ticks stay on this screen only."
+  needs_native_review: false
+
+common.1: {text: "A screenshot that shows the message, the sender's name or handle, and the date and time.", needs_native_review: false}
+common.2: {text: "The link (URL) to the profile, post or group.", needs_native_review: false}
+common.3: {text: "The original screenshot, not cropped or edited.", needs_native_review: false}
+
+sextortion.1: {text: "Any money demand, amount or payment account, exactly as written.", needs_native_review: false}
+sextortion.2: {text: "Any deadline or time limit they gave.", needs_native_review: false}
+sextortion.3: {text: "Where they say they will post the images, if they said it.", needs_native_review: false}
+
+threat.1: {text: "The threat exactly as written, with the date and time.", needs_native_review: false}
+threat.2: {text: "Anything that shows they know where you are or what you do each day.", needs_native_review: false}
+
+harassment.1: {text: "Each abusive message or comment, with its date and time.", needs_native_review: false}
+harassment.2: {text: "The accounts that sent them, especially new or repeated accounts.", needs_native_review: false}
+
+doxxing_threat.1: {text: "The post or message that shares or threatens to share your details.", needs_native_review: false}
+doxxing_threat.2: {text: "Which details were shown (phone number, address, workplace).", needs_native_review: false}
+
+stalking.1: {text: "Messages that show they follow, watch or track you.", needs_native_review: false}
+stalking.2: {text: "Dates and times of repeated contact, and from which accounts or numbers.", needs_native_review: false}
+
+impersonation.1: {text: "The fake profile page, its username and its link.", needs_native_review: false}
+impersonation.2: {text: "Posts or messages the fake account sent in your name.", needs_native_review: false}
+
+other.1: {text: "Anything that shows who sent it and when.", needs_native_review: false}

@@ -1,0 +1,78 @@
+# Tier 2 verification copy (namespace: verification, language: en). SRS 4.3, FR-ADM-1..2.
+# Human-written. All user-facing verification explanations and retry instructions live here.
+
+consent_what_collected:
+  text: "To verify access to the community (Tier 2), you can choose one of three paths: (a) a one-time QR token issued in person by a partner organisation, (b) vouching by two already-verified community members, or (c) an ID photo plus a live selfie check. Safety tools (detector, vault, Photo Shield, Code Red, assistant, Trusted Circle, advocate sharing) never require Tier 2."
+  needs_native_review: false
+
+consent_why:
+  text: "Tier 2 verification exists only to keep the community space safe for women and girls. Your real name is never shown to other members."
+  needs_native_review: false
+
+consent_retention:
+  text: "For ID + selfie checks, images are encrypted in an isolated store and deleted automatically as soon as a decision is made (default within $hours hours, and never kept longer than 7 days). Only the verification result, date and reviewer record are kept."
+  needs_native_review: false
+
+simulated_notice:
+  text: "Demo mode: verification is running with SimulatedProvider against synthetic test fixtures only. No real IDs are processed."
+  needs_native_review: false
+
+gender_policy:
+  text: "Only the sex field printed on your ID is checked. Zagol never infers gender from facial features."
+  needs_native_review: false
+
+minor_guidance:
+  text: "If you are under 18, Zagol never stores or processes your photo. Please verify through a partner organisation, school or guardian using a one-time QR token."
+  needs_native_review: false
+
+liveness_prompt:
+  text: "Please take a live selfie now while performing this action: $action. Pre-recorded photos or videos are rejected."
+  needs_native_review: false
+
+status.approved:
+  text: "Your account is verified (Tier 2). You now have access to community features."
+  needs_native_review: false
+
+status.in_review:
+  text: "Your verification check needs a quick human review. Your images are stored in an isolated encrypted bucket and will be deleted as soon as a reviewer decides (at most $hours hours)."
+  needs_native_review: false
+
+status.pending_vouch:
+  text: "Share your vouch code with two verified community members. Received $received of $required vouches."
+  needs_native_review: false
+
+retry.low_match_score:
+  text: "The selfie did not match the ID photo closely enough. Please retry in bright, even lighting with your full face and ID card clearly visible."
+  needs_native_review: false
+
+retry.unclear_photo:
+  text: "The photo or ID details could not be verified clearly. Please retry with a sharp, glare-free photo of your ID and a fresh live selfie."
+  needs_native_review: false
+
+retry.liveness_failed:
+  text: "The live selfie check did not pass. Please retry using your live camera and perform the requested action without using a pre-recorded photo or video."
+  needs_native_review: false
+
+retry.prerecorded_selfie_rejected:
+  text: "Pre-recorded or gallery selfies cannot be accepted. Please take a live selfie with your camera while performing the requested action."
+  needs_native_review: false
+
+retry.sex_field_not_female:
+  text: "The sex field on the submitted ID is not listed as female. If you believe this is an error, please verify in person through a partner organisation."
+  needs_native_review: false
+
+retry.minor_use_partner_path:
+  text: "You appear to be under 18. For your safety, Zagol does not process photos of minors. No image was stored. Please use the guardian or school pathway through a partner organisation (one-time QR token)."
+  needs_native_review: false
+
+retry.admin_rejected:
+  text: "Your verification request was not approved. Please check the reason and retry with a clear live selfie and ID, or visit a partner organisation for a one-time QR token."
+  needs_native_review: false
+
+retry.verification_expired:
+  text: "Your verification request expired before review was completed and all images were deleted. Please start a new verification request when ready."
+  needs_native_review: false
+
+retry.revoked:
+  text: "Your Tier 2 verification was revoked following a review. Please contact a partner organisation if you have questions."
+  needs_native_review: false

@@ -1,0 +1,42 @@
+# "Read it for me" neutral summaries, pile-on summaries and extractor notices (namespace: summary).
+# FR-EVD-6, FR-DET-12, AI_SPEC sections 11 and 17. Neutral and non-graphic by design: sentences are
+# chosen by reason code; the message text itself is never shown, only amounts and deadlines.
+
+intro:
+  text: "Neutral summary (the original message stays hidden):"
+  needs_native_review: false
+none:
+  text: "We did not find threats or abuse patterns in this message."
+  needs_native_review: false
+quote:
+  text: "It looks like a forwarded or quoted message."
+  needs_native_review: false
+amounts:
+  text: "Amount mentioned: $amounts."
+  needs_native_review: false
+deadlines:
+  text: "It sets a time limit: $deadlines."
+  needs_native_review: false
+code.PAYMENT_DEMAND: {text: "It asks for money.", needs_native_review: false}
+code.PHOTO_EXPOSURE_THREAT: {text: "It threatens to share private images.", needs_native_review: false}
+code.TIME_PRESSURE: {text: "It tries to rush you.", needs_native_review: false}
+code.VIOLENCE_THREAT: {text: "It contains a threat of physical harm.", needs_native_review: false}
+code.WEAPON_MENTION: {text: "It mentions a weapon.", needs_native_review: false}
+code.SEXUAL_COERCION: {text: "It pressures you into sexual acts or images.", needs_native_review: false}
+code.KNOWS_LOCATION: {text: "It claims to know where you are.", needs_native_review: false}
+code.KNOWS_ROUTINE: {text: "It claims to know your daily routine.", needs_native_review: false}
+code.DOXXING_REVEAL: {text: "It threatens to reveal your personal details.", needs_native_review: false}
+code.STALKING_SIGNAL: {text: "It suggests you are being watched or followed.", needs_native_review: false}
+code.REPEATED_CONTACT: {text: "It demands that you respond.", needs_native_review: false}
+code.INSULT_GENDERED: {text: "It contains insults aimed at you as a woman.", needs_native_review: false}
+code.SEXUAL_HARASSMENT: {text: "It contains unwanted sexual comments.", needs_native_review: false}
+code.IMPERSONATION_CLAIM: {text: "It says someone is pretending to be you online.", needs_native_review: false}
+code.SELF_HARM_SIGNAL: {text: "It mentions self-harm or wishing someone dead.", needs_native_review: false}
+code.BENIGN_QUOTE: {text: "It quotes or reports someone else's words.", needs_native_review: false}
+code.BENIGN_BANTER: {text: "It contains joking language.", needs_native_review: false}
+pileon:
+  text: "$total comments, $near_identical near-identical, $threats contain threats."
+  needs_native_review: false
+extract_notice:
+  text: "These are suggestions found in the message. Check and edit them before saving."
+  needs_native_review: false

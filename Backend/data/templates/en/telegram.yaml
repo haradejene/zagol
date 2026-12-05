@@ -1,0 +1,58 @@
+# Telegram bot localized strings (namespace: telegram, language: en).
+# CLAUDE.md rule 6 & FR-TG-9 / FR-TG-10: human-written copy only.
+
+e2ee_notice:
+  text: "Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images."
+  needs_native_review: false
+
+welcome:
+  text: "Welcome to Zagol. Generate a one-time link code in your dashboard and send /start <code> to connect. Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images."
+  needs_native_review: false
+
+linked:
+  text: "Your Telegram account is now linked to Zagol. Forward messages here to check and seal them safely. Note: Telegram bots are not end-to-end encrypted. Use the Zagol app for sensitive images."
+  needs_native_review: false
+
+bad_code:
+  text: "This link code is invalid or expired. Generate a new code in your Zagol dashboard."
+  needs_native_review: false
+
+not_linked:
+  text: "Your Telegram account is not linked yet. Open your Zagol dashboard to generate a link code, then send /start <code>."
+  needs_native_review: false
+
+unlinked:
+  text: "Your Telegram account has been unlinked. Your sealed vault items remain safe in your account."
+  needs_native_review: false
+
+deleted_all:
+  text: "Your Telegram link and stored vault data have been deleted."
+  needs_native_review: false
+
+lang_updated:
+  text: "Language updated to $lang_code."
+  needs_native_review: false
+
+lang_invalid:
+  text: "Supported languages: en, am, om, ti."
+  needs_native_review: false
+
+keybag_missing:
+  text: "Please set up your vault key in the Zagol app first so forwarded messages can be sealed to your public key."
+  needs_native_review: false
+
+forward_sealed:
+  text: "Severity: $severity ($confidence_pct%)\n$why_flagged\n$guidance\nSealed to your vault (seq #$seq).\n\n$disclaimer\n$helplines\n\n$e2ee_notice"
+  needs_native_review: false
+
+group_protected:
+  text: "Group protection enabled (sensitivity: $sensitivity, mode: $mode). Default: flag and notify admins, review before delete."
+  needs_native_review: false
+
+group_flagged:
+  text: "Flagged message (severity: $severity). Mode: review before delete. Admins have been notified."
+  needs_native_review: false
+
+group_admin_only:
+  text: "Link your Zagol account first to configure group protection."
+  needs_native_review: false

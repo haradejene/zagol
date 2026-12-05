@@ -1,0 +1,70 @@
+language: ti
+needs_native_review: true
+invalid_choice: "ዘይቅኑዕ ምርጫ። (ንድፊ ትርጉም፤ ምርመራ ተወላዲ የድሊ)"
+exit_text: "የቐንየልና። ድሕንነትኩም ሓልዉ። (ንድፊ ትርጉም)"
+back_label: "ናብ ቀንዲ ምርጫ"
+directory_unverified: "ኣብዚ ዝርዝር ዘሎ ሓበሬታ ኣይተረጋገጸን። (ንድፊ ትርጉም)"
+no_regional_services: "ንዚ ክልል ዝተረጋገጸ ኣገልግሎት የለን። (ንድፊ ትርጉም)"
+nodes:
+  main:
+    prompt: "መምርሒ ድሕንነት ዛጎል (ንድፊ ትርጉም)"
+    choices:
+      "1": {label: "መምርሒ ድሕንነት", target: safety}
+      "2": {label: "ሕጂ እንታይ ክገብር?", target: what_to_do_now}
+      "3": {label: "ኣገልግሎት ብክልል", target: regions}
+      "4": {label: "መስመራት ሓገዝ", target: helplines}
+      "5": {label: "ቋንቋ ቀይር", target: language}
+      "0": {label: "ውጻእ", target: exit}
+  safety:
+    guidance_topic: safety_guide
+    back: main
+  what_to_do_now:
+    guidance_topic: what_to_do_now
+    back: main
+  regions:
+    prompt: "ክልልኩም ምረጹ (ንድፊ ትርጉም):"
+    back: main
+    choices:
+      "1": {label: "Addis Ababa", target: "region:addis_ababa"}
+      "2": {label: "Afar", target: "region:afar"}
+      "3": {label: "Amhara", target: "region:amhara"}
+      "4": {label: "Benishangul-Gumuz", target: "region:benishangul_gumuz"}
+      "5": {label: "Central Ethiopia", target: "region:central_ethiopia"}
+      "6": {label: "Dire Dawa", target: "region:dire_dawa"}
+      "7": {label: "Gambela", target: "region:gambela"}
+      "8": {label: "Harari", target: "region:harari"}
+      "9": {label: "Oromia", target: "region:oromia"}
+      "10": {label: "Sidama", target: "region:sidama"}
+      "11": {label: "Somali", target: "region:somali"}
+      "12": {label: "South Ethiopia", target: "region:south_ethiopia"}
+      "13": {label: "Southwest Ethiopia", target: "region:southwest_ethiopia"}
+      "14": {label: "Tigray", target: "region:tigray"}
+      "15": {label: "Other", target: "region:other"}
+  helplines:
+    guidance_topic: helplines
+    back: main
+  language:
+    prompt: "ቋንቋ ምረጹ (ንድፊ ትርጉም):"
+    back: main
+    choices:
+      "1": {label: "English", target: "lang:en"}
+      "2": {label: "Amharic", target: "lang:am"}
+      "3": {label: "Afaan Oromoo", target: "lang:om"}
+      "4": {label: "ትግርኛ", target: "lang:ti"}
+guidance:
+  safety_guide:
+    text: "መልሲ ኣይትሃቡ። ድሕንነት እንተሃልዩ ዘሎ መርትዖ ኣቐምጡ። ንእትኣምንዎ ሰብ ኣዘራርቡ። (ንድፊ ትርጉም)"
+    audio_id: ussd_ti_safety_guide
+    needs_native_review: true
+  what_to_do_now:
+    text: "ኣድላዪ እንተኾይኑ ናብ ድሕንነት ዘለዎ ቦታ ኪዱ። መልሲ ኣይትሃቡ፣ ገንዘብ ኣይትኽፈሉ። (ንድፊ ትርጉም)"
+    audio_id: ussd_ti_what_now
+    needs_native_review: true
+  nearest_services:
+    text: "ክልልኩም ምረጹ። (ንድፊ ትርጉም)"
+    audio_id: ussd_ti_services
+    needs_native_review: true
+  helplines:
+    text: "ኣብዚ ዝርዝር ዘሎ ሓበሬታ ገና ኣይተረጋገጸን። (ንድፊ ትርጉም)"
+    audio_id: ussd_ti_helplines
+    needs_native_review: true

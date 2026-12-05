@@ -1,0 +1,112 @@
+# Evidence pack copy (namespace: packs, language: en). SRS FR-EVD-7/8, NFR-LOC-2.
+# Human-written. TODO: legal lead review of every line before launch (FR-EVD-7); until then the PDF
+# prints `legal_review_pending`. Only the CLAUDE.md hotlines are named; nothing else is invented.
+
+title:
+  text: "Evidence pack"
+  needs_native_review: false
+subtitle:
+  text: "Prepared by the person who received these messages, using Zagol. Nothing in this pack was sent to anyone automatically."
+  needs_native_review: false
+case_ref:
+  text: "Case reference"
+  needs_native_review: false
+issued:
+  text: "Issued"
+  needs_native_review: false
+items_count:
+  text: "Items"
+  needs_native_review: false
+gregorian:
+  text: "Gregorian"
+  needs_native_review: false
+ethiopian:
+  text: "Ethiopian calendar"
+  needs_native_review: false
+verification_code:
+  text: "Verification code"
+  needs_native_review: false
+how_to_verify:
+  text: "To check that this pack has not been changed, enter the verification code at the Zagol verification page or scan the QR code. Verification uses hashes and signatures only; it does not reveal the content."
+  needs_native_review: false
+integrity_title:
+  text: "Integrity check"
+  needs_native_review: false
+integrity_ok:
+  text: "The hash chain is complete and unbroken, every item has a server receipt, and the manifest signature is valid."
+  needs_native_review: false
+integrity_broken:
+  text: "The integrity check FAILED (reason: $reason, first affected item: $seq). Treat this pack with caution."
+  needs_native_review: false
+signer:
+  text: "Signed by server key"
+  needs_native_review: false
+final_hash:
+  text: "Final chain hash"
+  needs_native_review: false
+ai_title:
+  text: "Severity summary (AI suggestion)"
+  needs_native_review: false
+ai_body:
+  text: "Automated risk estimate: $band (score $score of 100). This is a suggestion produced by software from the item labels. AI can be wrong; it is not a finding of fact."
+  needs_native_review: false
+severity_counts:
+  text: "Items by severity"
+  needs_native_review: false
+list_title:
+  text: "Item list"
+  needs_native_review: false
+col_seq:
+  text: "No."
+  needs_native_review: false
+col_time:
+  text: "Captured"
+  needs_native_review: false
+col_category:
+  text: "Category"
+  needs_native_review: false
+col_severity:
+  text: "Severity"
+  needs_native_review: false
+col_hash:
+  text: "Item hash (SHA-256)"
+  needs_native_review: false
+items_title:
+  text: "Items"
+  needs_native_review: false
+item_not_included:
+  text: "Content not included in this copy of the pack."
+  needs_native_review: false
+timeline_title:
+  text: "Timeline"
+  needs_native_review: false
+options_title:
+  text: "Reporting options"
+  needs_native_review: false
+options_intro:
+  text: "These are options, not obligations. She decides whether and where to report. Zagol has not contacted anyone."
+  needs_native_review: false
+option_police:
+  text: "Police: call 991 in an emergency or ask about reporting online abuse."
+  needs_native_review: false
+option_helpline:
+  text: "GBV helpline: call 7711 for support and referral."
+  needs_native_review: false
+option_legal:
+  text: "Legal aid: Ethiopian Women Lawyers Association (EWLA), +251 11 550 8394."
+  needs_native_review: false
+option_platform:
+  text: "Platforms: most social media and messaging services accept reports of threats, harassment and non-consensual images through their own reporting tools."
+  needs_native_review: false
+legal_review_pending:
+  text: "Wording on this page is pending legal review."
+  needs_native_review: false
+disclaimer_title:
+  text: "About this pack"
+  needs_native_review: false
+disclaimer:
+  text: "This pack lists items she saved, with the time each was captured, a cryptographic hash of each item, and a hash chain that links them in order. The server signed a receipt when each item was stored and signed this manifest; it never had access to the content. This pack is not legal advice."
+  needs_native_review: false
+page:
+  text: "Page"
+  needs_native_review: false

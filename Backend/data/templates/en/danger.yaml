@@ -1,0 +1,22 @@
+# Danger Protocol copy (namespace: danger, language: en). AI_SPEC section 14, FR-CIR-5, FR-AST-4.
+# Human-written only. Never promise that anyone will be contacted automatically.
+# TODO: partner review: self-harm wording must be reviewed by the partner organisation before launch.
+
+protocol_title:
+  text: "Your safety comes first."
+  needs_native_review: false
+trusted_person:
+  text: "If you can, contact a trusted person now and tell them where you are."
+  needs_native_review: false
+circle_suggestion:
+  text: "You can send an alert to your Trusted Circle. Zagol never contacts anyone unless you choose to."
+  needs_native_review: false
+self_harm_support:
+  text: "If you are thinking about hurting yourself, you deserve support right now. Please call 7711 or talk to someone you trust. You are not alone."
+  needs_native_review: false
+concern_notice:
+  text: "This message contains worrying signs. Keep your evidence, tell someone you trust, and plan how you would get help if things get worse."
+  needs_native_review: false
+none_notice:
+  text: "No signs of immediate danger were found. If you feel unsafe, trust that feeling and reach out for help."
+  needs_native_review: false

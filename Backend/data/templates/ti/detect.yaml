@@ -1,0 +1,11 @@
+# Tigrinya (`ti`, beta) detection templates skeleton (AI_SPEC section 9, CLAUDE.md language rules).
+# DO NOT invent local-language phrases here. Native speakers fill these entries and keep
+# `needs_native_review: true` until a named reviewer signs off.
+# Missing keys automatically fall back to `en/detect.yaml` and log `template_missing`.
+#
+# Entry shape:
+#   explain.PAYMENT_DEMAND:
+#     text: "<Tigrinya translation>"
+#     needs_native_review: true
+#     audio_id: "ti_explain_payment_demand"
+{}

@@ -1,0 +1,26 @@
+# Takedown pack templates (namespace: takedown, language: en). AI_SPEC §18, FR-RED-4.
+# Platform report category names change frequently: keep `TODO: verify` and `last_verified` metadata.
+
+tiktok_category:
+  text: "Harassment and Bullying / Non-consensual intimate content (TODO: verify)"
+  needs_native_review: false
+
+facebook_category:
+  text: "Non-Consensual Intimate Images / Harassment (TODO: verify)"
+  needs_native_review: false
+
+instagram_category:
+  text: "Nudity or sexual activity / Sharing private images (TODO: verify)"
+  needs_native_review: false
+
+telegram_category:
+  text: "Abuse / Non-consensual private content (TODO: verify)"
+  needs_native_review: false
+
+youtube_category:
+  text: "Harassment or Privacy Violation (TODO: verify)"
+  needs_native_review: false
+
+pack_body:
+  text: "Platform: $platform\nReport category: $report_category\nURLs: $urls\nAccount handles: $account_handles\nDate first seen: $date_first_seen\nSummary: $neutral_summary\nEvidence references: $evidence_refs\nLanguage: $language\nNote: Prepared by the survivor; nothing is submitted automatically."
+  needs_native_review: false

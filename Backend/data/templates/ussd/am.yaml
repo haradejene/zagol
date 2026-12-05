@@ -1,0 +1,70 @@
+language: am
+needs_native_review: true
+invalid_choice: "የተመረጠው ቁጥር አይሰራም። (የቋንቋ ንድፍ፤ የተወላጅ ግምገማ ያስፈልጋል)"
+exit_text: "እናመሰግናለን። ደህንነትዎን ይጠብቁ። (የቋንቋ ንድፍ)"
+back_label: "ወደ ዋና ምናሌ"
+directory_unverified: "የአገልግሎት መረጃዎች ገና አልተረጋገጡም። (የቋንቋ ንድፍ)"
+no_regional_services: "ለዚህ ክልል የተረጋገጠ ዝርዝር የለም። (የቋንቋ ንድፍ)"
+nodes:
+  main:
+    prompt: "የዛጎል የደህንነት መመሪያ (የቋንቋ ንድፍ)"
+    choices:
+      "1": {label: "የደህንነት መመሪያ", target: safety}
+      "2": {label: "አሁን ምን ላድርግ?", target: what_to_do_now}
+      "3": {label: "አገልግሎቶች በክልል", target: regions}
+      "4": {label: "የእርዳታ ስልኮች", target: helplines}
+      "5": {label: "ቋንቋ ቀይር", target: language}
+      "0": {label: "ውጣ", target: exit}
+  safety:
+    guidance_topic: safety_guide
+    back: main
+  what_to_do_now:
+    guidance_topic: what_to_do_now
+    back: main
+  regions:
+    prompt: "ክልልዎን ይምረጡ (የቋንቋ ንድፍ):"
+    back: main
+    choices:
+      "1": {label: "Addis Ababa", target: "region:addis_ababa"}
+      "2": {label: "Afar", target: "region:afar"}
+      "3": {label: "Amhara", target: "region:amhara"}
+      "4": {label: "Benishangul-Gumuz", target: "region:benishangul_gumuz"}
+      "5": {label: "Central Ethiopia", target: "region:central_ethiopia"}
+      "6": {label: "Dire Dawa", target: "region:dire_dawa"}
+      "7": {label: "Gambela", target: "region:gambela"}
+      "8": {label: "Harari", target: "region:harari"}
+      "9": {label: "Oromia", target: "region:oromia"}
+      "10": {label: "Sidama", target: "region:sidama"}
+      "11": {label: "Somali", target: "region:somali"}
+      "12": {label: "South Ethiopia", target: "region:south_ethiopia"}
+      "13": {label: "Southwest Ethiopia", target: "region:southwest_ethiopia"}
+      "14": {label: "Tigray", target: "region:tigray"}
+      "15": {label: "Other", target: "region:other"}
+  helplines:
+    guidance_topic: helplines
+    back: main
+  language:
+    prompt: "ቋንቋ ይምረጡ (የቋንቋ ንድፍ):"
+    back: main
+    choices:
+      "1": {label: "English", target: "lang:en"}
+      "2": {label: "አማርኛ", target: "lang:am"}
+      "3": {label: "Afaan Oromoo", target: "lang:om"}
+      "4": {label: "ትግርኛ", target: "lang:ti"}
+guidance:
+  safety_guide:
+    text: "መልስ አይስጡ። ደህንነቱ ከተጠበቀ ያለዎትን ማስረጃ ያስቀምጡ። የሚያምኑትን ሰው ያነጋግሩ። (የቋንቋ ንድፍ)"
+    audio_id: ussd_am_safety_guide
+    needs_native_review: true
+  what_to_do_now:
+    text: "አስፈላጊ ከሆነ ወደ ደህንነት ቦታ ይሂዱ። አይመልሱ እና ክፍያ አይፈጽሙ። የሚያምኑትን ሰው ያነጋግሩ። (የቋንቋ ንድፍ)"
+    audio_id: ussd_am_what_now
+    needs_native_review: true
+  nearest_services:
+    text: "ክልልዎን ይምረጡ። (የቋንቋ ንድፍ)"
+    audio_id: ussd_am_services
+    needs_native_review: true
+  helplines:
+    text: "የሚታዩ የእርዳታ መረጃዎች ገና አልተረጋገጡም። (የቋንቋ ንድፍ)"
+    audio_id: ussd_am_helplines
+    needs_native_review: true

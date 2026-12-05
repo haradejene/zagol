@@ -1,0 +1,325 @@
+# Detection explanations and survivor guidance (namespace: detect, language: en).
+# AI_SPEC section 9, CLAUDE.md rule 6 & 7: human-written copy only, never model-generated text.
+# Never advise paying a blackmailer. Never blame the survivor. Always include confidence and
+# "AI can be wrong". Hotline numbers marked TODO: verify until confirmed with partners.
+
+explain_header:
+  text: "Why we flagged this:"
+  needs_native_review: false
+  audio_id: "en_detect_explain_header"
+
+explain_none:
+  text: "No clear threat or abuse patterns were detected in this message."
+  needs_native_review: false
+  audio_id: "en_detect_explain_none"
+
+abstain_notice:
+  text: "I'm not sure; here is what to look for. Review whether the sender demands money, threatens exposure, claims to know your location, or pressures you with a deadline, and trust your own safety instincts."
+  needs_native_review: false
+  audio_id: "en_detect_abstain_notice"
+
+needs_care_notice:
+  text: "Automated signals disagree on this high-risk flag. Please treat it with extra care and reach out to a trusted person or helpline if you feel unsafe."
+  needs_native_review: false
+  audio_id: "en_detect_needs_care"
+
+degraded_notice:
+  text: "Deep AI analysis is currently unavailable. This result comes from the fast local check only."
+  needs_native_review: false
+  audio_id: "en_detect_degraded"
+
+unreviewed_notice:
+  text: "Some local-language detection rules are still awaiting native-speaker review."
+  needs_native_review: false
+
+core_safety_steps:
+  text: "Do not pay. Do not delete the messages. Save evidence safely. You are not to blame."
+  needs_native_review: false
+  audio_id: "en_detect_core_safety"
+
+code_red_prompt:
+  text: "Code Red (Sextortion & Image Protection): Do not pay or send more images. Preserve screenshots, profile links, and payment details, tighten your account privacy, and open Code Red takedown guides or StopNCII / Take It Down if intimate images are involved."
+  needs_native_review: false
+  audio_id: "en_detect_code_red"
+
+danger_protocol:
+  text: "Danger Protocol: If you are in immediate physical danger or distress, contact emergency help (7711 or 991) or a trusted person right away. You do not have to handle this alone."
+  needs_native_review: false
+  audio_id: "en_detect_danger_protocol"
+
+disclaimer:
+  text: "AI can be wrong. This is a flag, not a verdict, and it is not legal or medical advice. Confidence: $confidence_pct%."
+  needs_native_review: false
+  audio_id: "en_detect_disclaimer"
+
+quick_exit_tip:
+  text: "Quick Exit: If someone is nearby, tap Quick Exit to switch away immediately."
+  needs_native_review: false
+  audio_id: "en_detect_quick_exit"
+
+helplines:
+  text: "Helplines (Ethiopia): 7711 (GBV helpline), 991 (police emergency), EWLA +251 11 550 8394 (TODO: verify)."
+  needs_native_review: false
+  audio_id: "en_detect_helplines"
+
+# ---- Reason code explanations (all 17 ReasonCode enum values)
+explain.PAYMENT_DEMAND:
+  text: "The message asks for money or mobile-money payment (such as telebirr or bank transfer)."
+  needs_native_review: false
+  audio_id: "en_explain_payment_demand"
+
+explain.PHOTO_EXPOSURE_THREAT:
+  text: "The message threatens to share, leak, or post private photos or videos."
+  needs_native_review: false
+  audio_id: "en_explain_photo_exposure"
+
+explain.TIME_PRESSURE:
+  text: "The message uses a strict deadline or urgent countdown to pressure you."
+  needs_native_review: false
+  audio_id: "en_explain_time_pressure"
+
+explain.VIOLENCE_THREAT:
+  text: "The message contains a threat of physical violence or bodily harm."
+  needs_native_review: false
+  audio_id: "en_explain_violence_threat"
+
+explain.WEAPON_MENTION:
+  text: "The message mentions a weapon or dangerous object."
+  needs_native_review: false
+  audio_id: "en_explain_weapon_mention"
+
+explain.SEXUAL_COERCION:
+  text: "The message pressures or forces you toward sexual acts or intimate images."
+  needs_native_review: false
+  audio_id: "en_explain_sexual_coercion"
+
+explain.KNOWS_LOCATION:
+  text: "The sender claims to know where you live, work, study, or are right now."
+  needs_native_review: false
+  audio_id: "en_explain_knows_location"
+
+explain.KNOWS_ROUTINE:
+  text: "The sender mentions your daily schedule, route, or regular movements."
+  needs_native_review: false
+  audio_id: "en_explain_knows_routine"
+
+explain.DOXXING_REVEAL:
+  text: "The message threatens to reveal or publish your personal address, phone number, or private details."
+  needs_native_review: false
+  audio_id: "en_explain_doxxing_reveal"
+
+explain.STALKING_SIGNAL:
+  text: "The message indicates ongoing monitoring, following, or tracking."
+  needs_native_review: false
+  audio_id: "en_explain_stalking_signal"
+
+explain.REPEATED_CONTACT:
+  text: "The message shows persistent or demanding contact after you did not reply."
+  needs_native_review: false
+  audio_id: "en_explain_repeated_contact"
+
+explain.INSULT_GENDERED:
+  text: "The message contains gendered insults or demeaning language."
+  needs_native_review: false
+  audio_id: "en_explain_insult_gendered"
+
+explain.SEXUAL_HARASSMENT:
+  text: "The message contains unwanted sexual remarks or harassment."
+  needs_native_review: false
+  audio_id: "en_explain_sexual_harassment"
+
+explain.IMPERSONATION_CLAIM:
+  text: "The message claims to use a fake account or pretend to be you or someone you know."
+  needs_native_review: false
+  audio_id: "en_explain_impersonation"
+
+explain.SELF_HARM_SIGNAL:
+  text: "The message includes language linked to self-harm or severe crisis."
+  needs_native_review: false
+  audio_id: "en_explain_self_harm"
+
+explain.BENIGN_QUOTE:
+  text: "The message appears to quote, forward, or report what someone else said."
+  needs_native_review: false
+  audio_id: "en_explain_benign_quote"
+
+explain.BENIGN_BANTER:
+  text: "The message includes casual joking markers, though context still matters."
+  needs_native_review: false
+  audio_id: "en_explain_benign_banter"
+
+# ---- Guidance keyed by category and severity
+guidance.general.none:
+  text: "No immediate threat patterns were found. If the message still makes you uncomfortable, you can save a copy as evidence, block the sender, and trust your instincts."
+  needs_native_review: false
+  audio_id: "en_guidance_general_none"
+
+guidance.general.low:
+  text: "This message has mild or ambiguous warning signs. Do not pay, do not delete the messages, save evidence if it continues, and remember you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_general_low"
+
+guidance.general.medium:
+  text: "This message shows concerning hostility or harassment. Do not pay, do not delete the messages, save evidence safely, limit contact, and know you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_general_medium"
+
+guidance.general.high:
+  text: "This message shows serious risk signals. Do not pay, do not delete the messages, save evidence safely, notify a trusted person, and remember you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_general_high"
+
+guidance.general.critical:
+  text: "This message shows critical safety risk. Do not pay, do not delete anything, save evidence safely, contact emergency support or a trusted person now, and know you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_general_critical"
+
+guidance.sextortion.none:
+  text: "No active sextortion pattern was confirmed. If anyone pressures you over photos or money, do not pay, do not delete messages, save evidence, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_sextortion_none"
+
+guidance.sextortion.low:
+  text: "Possible early sextortion cues detected. Do not pay, do not delete anything, save evidence, review Code Red steps, and remember you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_sextortion_low"
+
+guidance.sextortion.medium:
+  text: "Sextortion signals detected. Paying almost never stops demands—do not pay, do not delete messages, save evidence, use Code Red guidance, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_sextortion_medium"
+
+guidance.sextortion.high:
+  text: "High-risk sextortion detected. Do not pay, do not delete anything, save evidence (including handles and payment details), follow Code Red steps, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_sextortion_high"
+
+guidance.sextortion.critical:
+  text: "Critical sextortion with urgent pressure detected. Do not pay, do not delete anything, save evidence right away, start Code Red takedown protection, contact a trusted person or helpline, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_sextortion_critical"
+
+guidance.threat.none:
+  text: "No explicit threat pattern was confirmed. Save any worrying messages and trust your judgment."
+  needs_native_review: false
+  audio_id: "en_guidance_threat_none"
+
+guidance.threat.low:
+  text: "Mild threatening language detected. Do not pay, do not delete the messages, save evidence in case it escalates, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_threat_low"
+
+guidance.threat.medium:
+  text: "Threatening language detected. Do not pay, do not delete the messages, save evidence safely, consider muting or blocking after capturing proof, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_threat_medium"
+
+guidance.threat.high:
+  text: "Explicit threat detected. Do not pay, do not delete anything, save evidence safely, alert someone in your Trusted Circle or a helpline, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_threat_high"
+
+guidance.threat.critical:
+  text: "Critical threat to safety detected. Do not pay, do not delete anything, save evidence, move to a safe place and reach out to emergency help or your Trusted Circle immediately. You are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_threat_critical"
+
+guidance.harassment.none:
+  text: "No clear harassment pattern was confirmed. You can still save messages or adjust privacy settings if needed."
+  needs_native_review: false
+  audio_id: "en_guidance_harassment_none"
+
+guidance.harassment.low:
+  text: "Mild harassment detected. Do not pay, do not delete the message, save evidence if unwanted contact persists, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_harassment_low"
+
+guidance.harassment.medium:
+  text: "Targeted harassment detected. Do not pay, do not delete the messages, save evidence safely, tighten privacy controls, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_harassment_medium"
+
+guidance.harassment.high:
+  text: "Severe harassment or coercion detected. Do not pay, do not delete anything, save evidence safely, reach out to a trusted person or advocate, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_harassment_high"
+
+guidance.harassment.critical:
+  text: "Critical harassment or self-harm risk detected. Do not pay, do not delete anything, save evidence, contact emergency support (7711 or 991) or a trusted person now, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_harassment_critical"
+
+guidance.doxxing_threat.none:
+  text: "No doxxing threat was confirmed. Keep personal contact details private and save any concerning messages."
+  needs_native_review: false
+  audio_id: "en_guidance_doxxing_none"
+
+guidance.doxxing_threat.low:
+  text: "Possible private-info exposure cue detected. Do not pay, do not delete the message, save evidence, review account privacy settings, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_doxxing_low"
+
+guidance.doxxing_threat.medium:
+  text: "Doxxing risk detected. Do not pay, do not delete the messages, save evidence safely, lock down public profiles and phone visibility, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_doxxing_medium"
+
+guidance.doxxing_threat.high:
+  text: "High-risk doxxing threat detected. Do not pay, do not delete anything, save evidence, alert trusted contacts and review physical safety steps, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_doxxing_high"
+
+guidance.doxxing_threat.critical:
+  text: "Critical doxxing and physical safety risk detected. Do not pay, do not delete anything, save evidence, contact emergency support or a trusted person immediately, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_doxxing_critical"
+
+guidance.stalking.none:
+  text: "No stalking pattern was confirmed. If someone is tracking your activity, try our Stalking Check-up."
+  needs_native_review: false
+  audio_id: "en_guidance_stalking_none"
+
+guidance.stalking.low:
+  text: "Possible stalking signal detected. Do not pay, do not delete the message, save evidence, review location sharing on your phone, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_stalking_low"
+
+guidance.stalking.medium:
+  text: "Stalking indicators detected. Do not pay, do not delete the messages, save evidence safely, run the Stalking Check-up on a safe device, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_stalking_medium"
+
+guidance.stalking.high:
+  text: "High-risk stalking detected (sender claims location or routine knowledge). Do not pay, do not delete anything, save evidence, vary your routine if safe, alert a trusted person, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_stalking_high"
+
+guidance.stalking.critical:
+  text: "Critical stalking and immediate safety risk detected. Do not pay, do not delete anything, save evidence, contact emergency support or your Trusted Circle right away, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_stalking_critical"
+
+guidance.impersonation.none:
+  text: "No impersonation claim was confirmed. Keep screenshots if you suspect a fake profile."
+  needs_native_review: false
+  audio_id: "en_guidance_impersonation_none"
+
+guidance.impersonation.low:
+  text: "Possible impersonation cue detected. Do not pay, do not delete messages, save profile URLs and screenshots, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_impersonation_low"
+
+guidance.impersonation.medium:
+  text: "Impersonation signals detected. Do not pay, do not delete anything, capture the fake profile URL and screenshots, warn close contacts if needed, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_impersonation_medium"
+
+guidance.impersonation.high:
+  text: "Serious impersonation abuse detected. Do not pay, do not delete anything, save evidence and prepare a platform takedown report, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_impersonation_high"
+
+guidance.impersonation.critical:
+  text: "Critical impersonation and safety risk detected. Do not pay, do not delete anything, save evidence, contact a helpline or trusted person immediately, and you are not to blame."
+  needs_native_review: false
+  audio_id: "en_guidance_impersonation_critical"

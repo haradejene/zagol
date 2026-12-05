@@ -1,0 +1,70 @@
+language: om
+needs_native_review: true
+invalid_choice: "Filannoo sirrii miti. (Qabiyyee qopheessaa; ogeessa afaanii mirkaneessa barbaada)"
+exit_text: "Galatoomaa. Of eeggadhaa. (Qabiyyee qopheessaa)"
+back_label: "Menyu seensaa"
+directory_unverified: "Tajaajiloonni galmee kana keessa jiran hin mirkanoofne. (Qabiyyee qopheessaa)"
+no_regional_services: "Naannoo kanaaf tajaajilli mirkanaa'e hin jiru. (Qabiyyee qopheessaa)"
+nodes:
+  main:
+    prompt: "Gargaarsa nageenyaa Zagol (Qabiyyee qopheessaa)"
+    choices:
+      "1": {label: "Qajeelfama nageenyaa", target: safety}
+      "2": {label: "Amma maal godha?", target: what_to_do_now}
+      "3": {label: "Tajaajila naannoo", target: regions}
+      "4": {label: "Lakkoofsa gargaarsaa", target: helplines}
+      "5": {label: "Afaan jijjiiri", target: language}
+      "0": {label: "Ba'i", target: exit}
+  safety:
+    guidance_topic: safety_guide
+    back: main
+  what_to_do_now:
+    guidance_topic: what_to_do_now
+    back: main
+  regions:
+    prompt: "Naannoo kee filadhu (Qabiyyee qopheessaa):"
+    back: main
+    choices:
+      "1": {label: "Addis Ababa", target: "region:addis_ababa"}
+      "2": {label: "Afar", target: "region:afar"}
+      "3": {label: "Amhara", target: "region:amhara"}
+      "4": {label: "Benishangul-Gumuz", target: "region:benishangul_gumuz"}
+      "5": {label: "Central Ethiopia", target: "region:central_ethiopia"}
+      "6": {label: "Dire Dawa", target: "region:dire_dawa"}
+      "7": {label: "Gambela", target: "region:gambela"}
+      "8": {label: "Harari", target: "region:harari"}
+      "9": {label: "Oromia", target: "region:oromia"}
+      "10": {label: "Sidama", target: "region:sidama"}
+      "11": {label: "Somali", target: "region:somali"}
+      "12": {label: "South Ethiopia", target: "region:south_ethiopia"}
+      "13": {label: "Southwest Ethiopia", target: "region:southwest_ethiopia"}
+      "14": {label: "Tigray", target: "region:tigray"}
+      "15": {label: "Other", target: "region:other"}
+  helplines:
+    guidance_topic: helplines
+    back: main
+  language:
+    prompt: "Afaan filadhu (Qabiyyee qopheessaa):"
+    back: main
+    choices:
+      "1": {label: "English", target: "lang:en"}
+      "2": {label: "Amharic", target: "lang:am"}
+      "3": {label: "Afaan Oromoo", target: "lang:om"}
+      "4": {label: "Tigrinya", target: "lang:ti"}
+guidance:
+  safety_guide:
+    text: "Deebii hin kennin. Yoo nageenya qabaate ragaa jiru kaa'i. Nama amanattu dubbisi. (Qabiyyee qopheessaa)"
+    audio_id: ussd_om_safety_guide
+    needs_native_review: true
+  what_to_do_now:
+    text: "Yoo barbaachise bakka nageenya qabu dhaqi. Hin deebisin, kaffaltii hin kaffalin. Nama amanattu dubbisi. (Qabiyyee qopheessaa)"
+    audio_id: ussd_om_what_now
+    needs_native_review: true
+  nearest_services:
+    text: "Naannoo kee filadhu. (Qabiyyee qopheessaa)"
+    audio_id: ussd_om_services
+    needs_native_review: true
+  helplines:
+    text: "Lakkoofsi gargaarsaa galmee keessa jiru hin mirkanoofne. (Qabiyyee qopheessaa)"
+    audio_id: ussd_om_helplines
+    needs_native_review: true

@@ -1,0 +1,19 @@
+# Case risk explanations (namespace: risk). AI_SPEC section 10. Factor notes and band copy.
+# The score supports her and her advocate; it never judges or "punishes" anyone.
+
+band.low: {text: "Low risk right now. Keep saving evidence.", needs_native_review: false}
+band.elevated: {text: "Risk is rising. Consider telling someone you trust.", needs_native_review: false}
+band.high: {text: "High risk. Consider alerting your Trusted Circle and making a safety plan.", needs_native_review: false}
+band.critical: {text: "Critical risk. Please consider the Danger Protocol and contact help now.", needs_native_review: false}
+factor.max_severity: {text: "The most serious message in this case.", needs_native_review: false}
+factor.escalation: {text: "Messages became more serious in the last 7 days.", needs_native_review: false}
+factor.frequency_24h: {text: "Many messages in the last 24 hours.", needs_native_review: false}
+factor.frequency_7d: {text: "Many messages in the last 7 days.", needs_native_review: false}
+factor.channels: {text: "Contact through several apps or channels.", needs_native_review: false}
+factor.knows_location: {text: "Claims to know where you are.", needs_native_review: false}
+factor.knows_routine: {text: "Claims to know your routine.", needs_native_review: false}
+factor.weapon_mention: {text: "A weapon was mentioned.", needs_native_review: false}
+factor.payment_with_deadline: {text: "A payment demand with a deadline.", needs_native_review: false}
+factor.contact_after_block: {text: "Contact continued after you blocked them.", needs_native_review: false}
+factor.persistence: {text: "This has gone on for more than two weeks.", needs_native_review: false}
+factor.critical_floor: {text: "A critical message keeps this case at high risk or above.", needs_native_review: false}

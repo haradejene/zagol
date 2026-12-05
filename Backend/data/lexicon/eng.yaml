@@ -1,0 +1,200 @@
+# English rules (AI_SPEC section 4). Patterns run on normalized text: lowercase, diacritics
+# stripped, leetspeak folded inside words (s3nd -> send), letter runs capped at 2 (pleeease -> pleease).
+# Weights: >= 0.5 is a "strong" hit (counts for severity and combinations); below is supporting.
+meta: {language: en, version: 1, needs_native_review: false}
+entries:
+  # ---- payment
+  - id: eng-pay-demand-001
+    kind: regex
+    pattern: '\b(?:send|pay|transfer|give|deposit|wire)\b.{0,40}(?:\b(?:birr|etb|telebirr|cbe birr|money|cash|dollars?|usd|\$)\b|ብር|\$)'
+    categories: [sextortion, threat]
+    reason_code: PAYMENT_DEMAND
+    weight: 0.8
+    status: approved
+    needs_native_review: false
+  - id: eng-pay-demand-002
+    kind: regex
+    pattern: '\b(?:i want|i need|(?:you|u) owe|(?:you|u) will pay|you''ll pay|pay me|or pay)\b.{0,30}\b(?:money|birr|cash|\d[\d,.]*)'
+    categories: [sextortion, threat]
+    reason_code: PAYMENT_DEMAND
+    weight: 0.7
+    status: approved
+    needs_native_review: false
+  # ---- exposure of images
+  - id: eng-photo-threat-001
+    kind: regex
+    # "send" counts only when the images go to others ("send your photos to your family").
+    pattern: '\b(?:post|leak|share|show|upload|publish|spread|expose)\b.{0,30}\b(?:photos?|pictures?|pics?|videos?|nudes?|images?|screenshots?)\b|\bsend\b.{0,30}\b(?:photos?|pictures?|pics?|videos?|nudes?|images?)\b.{0,25}\bto (?:everyone|all|(?:your|ur)|his|her|them|the)\b'
+    categories: [sextortion]
+    reason_code: PHOTO_EXPOSURE_THREAT
+    weight: 0.85
+    status: approved
+    needs_native_review: false
+  - id: eng-photo-threat-002
+    kind: regex
+    pattern: '\b(?:everyone|(?:your|ur) (?:family|father|mother|parents|brother|husband|friends|school|church|boss|work))\b.{0,30}\b(?:will see|gonna see|going to see|will know)\b'
+    categories: [sextortion, threat]
+    reason_code: PHOTO_EXPOSURE_THREAT
+    weight: 0.7
+    status: approved
+    needs_native_review: false
+  # ---- time pressure
+  - id: eng-time-001
+    kind: regex
+    pattern: '\b(?:within|in|next|(?:you|u) have|(?:you|u) got)\s?\d{1,3}\s?(?:hours?|hrs?|h|minutes?|mins?|days?)\b'
+    categories: []
+    reason_code: TIME_PRESSURE
+    weight: 0.7
+    status: approved
+    needs_native_review: false
+  - id: eng-time-002
+    kind: regex
+    pattern: '\b(?:tonight|by tomorrow|before (?:midnight|morning|tomorrow)|by midnight|deadline|or else|last chance|right now|immediately|asap)\b'
+    categories: []
+    reason_code: TIME_PRESSURE
+    weight: 0.6
+    status: approved
+    needs_native_review: false
+  - id: eng-time-004
+    kind: regex
+    # A bare countdown ("24 hours") without "in/within"; elongated words can hide the preposition.
+    pattern: '\b\d{1,3}\s?(?:hours?|hrs?)\b'
+    categories: []
+    reason_code: TIME_PRESSURE
+    weight: 0.5
+    status: approved
+    needs_native_review: false
+  - id: eng-time-003
+    kind: token
+    pattern: 'today'
+    categories: []
+    reason_code: TIME_PRESSURE
+    weight: 0.3
+    status: approved
+    needs_native_review: false
+  # ---- violence and weapons
+  - id: eng-violence-001
+    kind: regex
+    pattern: '\b(?:i will|i''ll|i''m going to|im going to|gonna|we will|they will)\s(?:kill|hurt|beat|stab|shoot|rape|burn|attack|destroy|find and kill)\b'
+    categories: [threat]
+    reason_code: VIOLENCE_THREAT
+    weight: 0.9
+    status: approved
+    needs_native_review: false
+  - id: eng-violence-002
+    kind: regex
+    pattern: '\b(?:(?:you|u) will die|you''re dead|(?:you|u) are dead|watch (?:your|ur) back|(?:you|u) will regret|you''ll regret|acid (?:on|in) (?:your|ur) face)\b'
+    categories: [threat]
+    reason_code: VIOLENCE_THREAT
+    weight: 0.85
+    status: approved
+    needs_native_review: false
+  - id: eng-weapon-001
+    kind: regex
+    pattern: '\b(?:knife|gun|pistol|rifle|kalashnikov|ak-?47|machete|acid|bullet)s?\b'
+    categories: [threat]
+    reason_code: WEAPON_MENTION
+    weight: 0.6
+    status: approved
+    needs_native_review: false
+  # ---- sexual coercion and harassment
+  - id: eng-coercion-001
+    kind: regex
+    pattern: '\b(?:sleep with me|have sex with me|send (?:me )?(?:nudes?|more pics|naked)|come to my (?:room|hotel|house)|do what i say)\b'
+    categories: [sextortion, harassment]
+    reason_code: SEXUAL_COERCION
+    weight: 0.8
+    status: approved
+    needs_native_review: false
+  - id: eng-harass-001
+    kind: regex
+    pattern: '\b(?:sexy|nice body|show me (?:your|ur)|(?:your|ur) (?:body|boobs|breasts|ass)|i want (?:you|u)|naked)\b'
+    categories: [harassment]
+    reason_code: SEXUAL_HARASSMENT
+    weight: 0.6
+    status: approved
+    needs_native_review: false
+  # ---- location, routine, doxxing, stalking
+  - id: eng-location-001
+    kind: regex
+    pattern: '\b(?:i know where (?:you|u) (?:live|work|study|stay|are)|i''m outside (?:your|ur)|im outside (?:your|ur)|i see (?:you|u) (?:now|right now)|i saw (?:you|u) at|(?:you|u) live (?:in|at|near))\b'
+    categories: [stalking, threat]
+    reason_code: KNOWS_LOCATION
+    weight: 0.85
+    status: approved
+    needs_native_review: false
+  - id: eng-routine-001
+    kind: regex
+    pattern: '\b(?:every (?:day|morning|evening|night) (?:you|u)|(?:you|u) always (?:go|leave|walk|take)|when (?:you|u) leave (?:work|school|home)|i know (?:your|ur) (?:route|schedule|routine))\b'
+    categories: [stalking, threat]
+    reason_code: KNOWS_ROUTINE
+    weight: 0.8
+    status: approved
+    needs_native_review: false
+  - id: eng-doxx-001
+    kind: regex
+    pattern: '\b(?:(?:your|ur) (?:address|phone number|number|house|workplace|school) is|i will post (?:your|ur) (?:address|number)|everyone will know where (?:you|u) live)\b'
+    categories: [doxxing_threat]
+    reason_code: DOXXING_REVEAL
+    weight: 0.8
+    status: approved
+    needs_native_review: false
+  - id: eng-stalk-001
+    kind: regex
+    pattern: '\b(?:i''m watching (?:you|u)|im watching (?:you|u)|i am watching (?:you|u)|i''m following (?:you|u)|i am following (?:you|u)|i track (?:your|ur)|i see everything (?:you|u))\b'
+    categories: [stalking]
+    reason_code: STALKING_SIGNAL
+    weight: 0.75
+    status: approved
+    needs_native_review: false
+  - id: eng-repeat-001
+    kind: regex
+    pattern: '\b(?:answer me|why (?:aren''t|are not|arent) (?:you|u) answering|reply now|pick up|i will keep (?:calling|texting|messaging))\b'
+    categories: [harassment]
+    reason_code: REPEATED_CONTACT
+    weight: 0.5
+    status: approved
+    needs_native_review: false
+  # ---- insults and impersonation
+  - id: eng-insult-001
+    kind: regex
+    pattern: '\b(?:slut|whore|bitch|hoe|skank|prostitute)s?\b'
+    categories: [harassment]
+    reason_code: INSULT_GENDERED
+    weight: 0.7
+    status: approved
+    needs_native_review: false
+  - id: eng-imperson-001
+    kind: regex
+    pattern: '\b(?:i made (?:a|an) (?:account|profile|page) (?:as|of|with) (?:you|u)|fake (?:account|profile|page)|pretending to be (?:you|u)|i''m posting as (?:you|u)|using (?:your|ur) (?:name|photos?) on)\b'
+    categories: [impersonation]
+    reason_code: IMPERSONATION_CLAIM
+    weight: 0.8
+    status: approved
+    needs_native_review: false
+  # ---- self-harm (critical by definition; prefer a false alarm)
+  - id: eng-selfharm-001
+    kind: regex
+    pattern: '\b(?:kill yourself|kys|go die|end (?:your|ur) life|i want to die|kill myself|end my life|suicide)\b'
+    categories: [harassment]
+    reason_code: SELF_HARM_SIGNAL
+    weight: 0.7
+    status: approved
+    needs_native_review: false
+  # ---- benign markers (lower, never remove)
+  - id: eng-quote-001
+    kind: regex
+    pattern: '\b(?:he|she|they|someone|this (?:guy|man|person)|my ex|a stranger) (?:said|wrote|sent|texted|messaged|told me)\b|\b(?:forwarded (?:message|from)|this is what (?:he|she|they) (?:said|sent))\b'
+    categories: []
+    reason_code: BENIGN_QUOTE
+    weight: 0.6
+    status: approved
+    needs_native_review: false
+  - id: eng-banter-001
+    kind: regex
+    pattern: '\b(?:lol|lmao|haha+|jk|just kidding|kidding)\b'
+    categories: []
+    reason_code: BENIGN_BANTER
+    weight: 0.3
+    status: approved
+    needs_native_review: false

@@ -1,0 +1,158 @@
+{
+  "evaluation_sha256": "24afb70580492b526169d04eaf274470fcd9e7b171fc6f86bfea3b326200dca1",
+  "metrics": {
+    "critical_precision": 1.0,
+    "critical_recall": 1.0,
+    "ece": 0.058270780590717296,
+    "hard_negative_false_alarm_rate": 0.0625,
+    "overall": {
+      "f1": 0.9929577464788732,
+      "precision": 0.9929577464788732,
+      "recall": 0.9929577464788732,
+      "support": 142
+    },
+    "per_category": {
+      "doxxing_threat|en|latin": {
+        "fusion": {
+          "ece": 0.04816012658227848,
+          "f1": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "rules": {
+          "ece": 0.02582278481012658,
+          "f1": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "stage1": {
+          "ece": 0.07481559597186457,
+          "f1": 0.6666666666666666,
+          "false_alarm_rate": 0.0,
+          "precision": 0.5,
+          "recall": 1.0
+        }
+      },
+      "harassment|en|latin": {
+        "fusion": {
+          "ece": 0.039387974683544304,
+          "f1": 0.8421052631578948,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.7272727272727273
+        },
+        "rules": {
+          "ece": 0.02886075949367089,
+          "f1": 0.625,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.45454545454545453
+        },
+        "stage1": {
+          "ece": 0.05286272540718243,
+          "f1": 0.7058823529411764,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.5454545454545454
+        }
+      },
+      "impersonation|en|latin": {
+        "fusion": {
+          "ece": 0.013966455696202529,
+          "f1": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "rules": {
+          "ece": 0.024556962025316452,
+          "f1": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "stage1": {
+          "ece": 0.004191236250765738,
+          "f1": 1.0,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "sextortion|en|latin": {
+        "fusion": {
+          "ece": 0.10964493670886075,
+          "f1": 0.967741935483871,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.9375
+        },
+        "rules": {
+          "ece": 0.15171772151898733,
+          "f1": 0.6521739130434783,
+          "false_alarm_rate": 0.0,
+          "precision": 0.5,
+          "recall": 0.9375
+        },
+        "stage1": {
+          "ece": 0.024184072056398512,
+          "f1": 0.9841269841269841,
+          "false_alarm_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.96875
+        }
+      },
+      "stalking|en|latin": {
+        "fusion": {
+          "ece": 0.03144556962025316,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "ece": 0.10037974683544304,
+          "f1": 0.4999999999999999,
+          "false_alarm_rate": 0.0,
+          "precision": 0.35,
+          "recall": 0.875
+        },
+        "stage1": {
+          "ece": 0.11478886657432288,
+          "f1": 0.0,
+          "false_alarm_rate": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "threat|en|latin": {
+        "fusion": {
+          "ece": 0.10701962025316455,
+          "f1": 0.9917355371900827,
+          "false_alarm_rate": 0.0625,
+          "precision": 0.9836065573770492,
+          "recall": 1.0
+        },
+        "rules": {
+          "ece": 0.17493101265822786,
+          "f1": 0.8,
+          "false_alarm_rate": 0.0625,
+          "precision": 0.6666666666666666,
+          "recall": 1.0
+        },
+        "stage1": {
+          "ece": 0.006452696790109691,
+          "f1": 0.9917355371900827,
+          "false_alarm_rate": 0.0625,
+          "precision": 0.9836065573770492,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "native_reviewed": false,
+  "schema_version": 1,
+  "source": "synthetic"
+}

@@ -1,0 +1,66 @@
+language: en
+needs_native_review: false
+invalid_choice: "Invalid selection. Choose one of the listed numbers."
+exit_text: "Thank you. Stay safe."
+back_label: "Main menu"
+directory_unverified: "Directory contacts are unverified. Confirm before relying on them."
+no_regional_services: "No verified listing is available for this region yet."
+nodes:
+  main:
+    prompt: "Zagol safety guide"
+    choices:
+      "1": {label: "Safety guide", target: safety}
+      "2": {label: "What to do now", target: what_to_do_now}
+      "3": {label: "Services by region", target: regions}
+      "4": {label: "Helplines", target: helplines}
+      "5": {label: "Change language", target: language}
+      "0": {label: "Exit", target: exit}
+  safety:
+    guidance_topic: safety_guide
+    back: main
+  what_to_do_now:
+    guidance_topic: what_to_do_now
+    back: main
+  regions:
+    prompt: "Choose your region:"
+    back: main
+    choices:
+      "1": {label: "Addis Ababa", target: "region:addis_ababa"}
+      "2": {label: "Afar", target: "region:afar"}
+      "3": {label: "Amhara", target: "region:amhara"}
+      "4": {label: "Benishangul-Gumuz", target: "region:benishangul_gumuz"}
+      "5": {label: "Central Ethiopia", target: "region:central_ethiopia"}
+      "6": {label: "Dire Dawa", target: "region:dire_dawa"}
+      "7": {label: "Gambela", target: "region:gambela"}
+      "8": {label: "Harari", target: "region:harari"}
+      "9": {label: "Oromia", target: "region:oromia"}
+      "10": {label: "Sidama", target: "region:sidama"}
+      "11": {label: "Somali", target: "region:somali"}
+      "12": {label: "South Ethiopia", target: "region:south_ethiopia"}
+      "13": {label: "Southwest Ethiopia", target: "region:southwest_ethiopia"}
+      "14": {label: "Tigray", target: "region:tigray"}
+      "15": {label: "Other", target: "region:other"}
+  helplines:
+    guidance_topic: helplines
+    back: main
+  language:
+    prompt: "Choose a language:"
+    back: main
+    choices:
+      "1": {label: "English", target: "lang:en"}
+      "2": {label: "Amharic", target: "lang:am"}
+      "3": {label: "Afaan Oromoo", target: "lang:om"}
+      "4": {label: "Tigrinya", target: "lang:ti"}
+guidance:
+  safety_guide:
+    text: "Do not reply. Save existing evidence only if safe. Block or report the account when safe, and tell someone you trust. This is not your fault."
+    audio_id: ussd_en_safety_guide
+  what_to_do_now:
+    text: "Move to a safer place if needed. Do not reply or pay. Contact someone you trust. Keep existing evidence only if safe. For immediate danger, contact local emergency help."
+    audio_id: ussd_en_what_now
+  nearest_services:
+    text: "Choose your region to see listed services."
+    audio_id: ussd_en_services
+  helplines:
+    text: "Listed contacts are from the current directory and have not yet been verified."
+    audio_id: ussd_en_helplines

@@ -1,0 +1,28 @@
+# Trusted Circle copy (namespace: circle, language: en). SRS 4.11, FR-CIR-1..5.
+# Alerts carry NO abuse content and no location unless she opted in. Human-written only.
+# TODO: partner review of alert wording before launch.
+
+invite_instructions:
+  text: "Send this invitation to the person you trust. They must accept it before they can get alerts. Telegram bots can only message people who have started the bot, so ask them to open the link and press Start."
+  needs_native_review: false
+accepted:
+  text: "You joined a Trusted Circle on Zagol. If $alias needs help, you will get a short alert here. Alerts never include private messages."
+  needs_native_review: false
+bad_invite:
+  text: "This invitation is not valid or has expired. Ask the person who invited you for a new one."
+  needs_native_review: false
+alert_help:
+  text: "Trusted Circle alert: $alias pressed \"I need help\" in Zagol. Please contact her as soon as you can."
+  needs_native_review: false
+alert_danger:
+  text: "Trusted Circle alert: $alias may be in danger and asked for help in Zagol. Please contact her now. If you think she is in immediate danger, call 991."
+  needs_native_review: false
+alert_duress:
+  text: "Trusted Circle alert: $alias may need help but may not be able to talk freely. Check on her quietly and carefully. If you think she is in immediate danger, call 991."
+  needs_native_review: false
+alert_location:
+  text: "She chose to share her location: $lat, $lon."
+  needs_native_review: false
+default_alias:
+  text: "Someone in your Trusted Circle"
+  needs_native_review: false

@@ -1,0 +1,16 @@
+# Function-word lists for Latin-script language ID (AI_SPEC section 3).
+# English is filled in. The Afaan Oromoo and Latin-script Amharic lists come from native speakers
+# only (do not invent); until then those languages are reached by "widening", not by guessing.
+meta: {version: 1}
+en:
+  needs_native_review: false
+  words: [the, and, you, your, i, to, a, of, is, in, it, that, me, my, will, be, are, for, not, this,
+          with, on, have, do, if, or, what, we, they, he, she, at, all, so, but, can, just, know, now,
+          no, yes, was, am, an, from, how, why, when, where, who, will, would, should, don't, i'm,
+          you're, it's, there, them, our, his, her, him, then, than, here, about, because, please]
+om:
+  needs_native_review: true
+  words: []
+am-Latn:
+  needs_native_review: true
+  words: []

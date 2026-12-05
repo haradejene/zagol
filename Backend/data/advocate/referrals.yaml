@@ -1,0 +1,33 @@
+# Referral directory (FR-ADM-6). Reviewed file: every entry needs a source and a reviewer before
+# `verified: true`. Only contacts already listed in CLAUDE.md are seeded; partner organisations,
+# police cybercrime units, counsellors, shelters and one-stop centres are NOT invented here.
+# TODO: verify every entry with partners and add regional services (owner: partnerships lead).
+version: 1
+entries:
+  - id: gbv-helpline-7711
+    name: "GBV helpline"
+    kind: helpline
+    region: national
+    contact: "7711"
+    languages: [am]
+    verified: false
+    source: "Hackathon brief (CLAUDE.md). TODO: verify hours, languages and coverage"
+    last_verified: null
+  - id: police-991
+    name: "Police emergency"
+    kind: police
+    region: national
+    contact: "991"
+    languages: [am]
+    verified: false
+    source: "Hackathon brief (CLAUDE.md). TODO: verify cybercrime referral route"
+    last_verified: null
+  - id: ewla
+    name: "EWLA (Ethiopian Women Lawyers Association)"
+    kind: legal_aid
+    region: national
+    contact: "+251 11 550 8394"
+    languages: [am, en]
+    verified: false
+    source: "Hackathon brief (CLAUDE.md). TODO: verify intake process and languages"
+    last_verified: null

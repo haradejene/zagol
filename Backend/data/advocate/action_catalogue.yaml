@@ -1,0 +1,23 @@
+# Fixed catalogue of next steps the admin AI may suggest (AI_SPEC 16). The model can only pick
+# ids from this list; titles are templates (namespace `advocate`, key `action.<id>`).
+# TODO: partner review of the catalogue before launch.
+version: 1
+actions:
+  - id: contact_survivor_thread
+    referral_kinds: []
+  - id: safety_check_in
+    referral_kinds: [helpline]
+  - id: preserve_evidence_pack
+    referral_kinds: []
+  - id: platform_report_support
+    referral_kinds: []
+  - id: hash_block_images
+    referral_kinds: []
+  - id: legal_aid_referral
+    referral_kinds: [legal_aid]
+  - id: police_report_support
+    referral_kinds: [police]
+  - id: counselling_referral
+    referral_kinds: [counselling, helpline]
+  - id: urgent_danger_follow_up
+    referral_kinds: [police, helpline]

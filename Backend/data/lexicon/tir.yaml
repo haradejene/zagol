@@ -1,0 +1,18 @@
+# ti lexicon skeleton (AI_SPEC section 4). DO NOT invent phrases: entries come only from native
+# speakers via the review CSV (scripts/export_lexicon_review.py). Every entry needs gloss_en and stays
+# needs_native_review: true and status: proposed until a named reviewer approves it.
+# Proposed entries load in dev only (with a warning banner); prod loads approved entries only.
+#
+# Entry shape (example structure, not real content):
+#   - id: tir-<reason>-001
+#     kind: regex | phrase | token
+#     pattern: '<native-speaker supplied>'
+#     gloss_en: '<English meaning>'
+#     categories: [sextortion]
+#     reason_code: PAYMENT_DEMAND
+#     weight: 0.8
+#     status: proposed
+#     needs_native_review: true
+#     reviewer: null
+meta: {language: ti, version: 1, needs_native_review: true}
+entries: []
